@@ -639,6 +639,22 @@ player set with Forma.
   without a new commit. A file whose content did not change is not written again.
 - `.github/workflows/polarities.yml`: the weekly workflow. Run it by hand under *Actions › Polarities › Run workflow*.
 
+## Build templates
+
+`builds/v1/warframes.json` holds TennoDock's build templates for warframes: per warframe one all-round build and only the
+role builds that make sense for it (farm, support, speed …). TennoDock fills them with the player's own mods.
+
+- **Format:** `{ "format": "tennodock-builds", "v": 1, "asOf": "YYYY-MM-DD", "frames": [ { "frames": [paths], "builds": [...] } ] }`.
+  `frames` lists all versions with the same abilities (base first, then Prime). A build has `id`, `kind` (`allround` or
+  `role`), `tags`, `title` and `summary` (`en`, `de`), `aura`, `exilus`, exactly 8 `mods`, optional `extras`, `shards`,
+  `arcanes`, `helminth` and `targets`. A slot has a `task`, a `chain` of mod paths (best first) and optional `core`,
+  `ability`, `polarity`, `dropIf` and `why`.
+- **Source:** written in the TennoDock app repository (`src/modules/builds/library/warframes.json`, #319) and checked there
+  against DE's Public Export (paths exist, mods fit the warframe and slot, capacity, no duplicates). This repository only
+  publishes the file, without whitespace. The texts were drafted with AI help.
+- **Updated:** with each change of the templates. An incompatible change gets a new folder (`builds/v2/`).
+- **Traffic:** the app fetches it at most once a day with `ETag`, and only while its beta part "Build library" is on.
+
 ## Item sources
 
 `sources/v1/` holds where to find items that the game data does not tell: the place of every lore fragment, Somachord
