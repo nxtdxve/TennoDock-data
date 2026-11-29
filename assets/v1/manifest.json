@@ -1,7 +1,7 @@
 {
   "format": "tennodock-assets",
   "v": 1,
-  "asOf": "2026-11-21",
+  "asOf": "2026-11-29",
   "sources": {
     "wiki": "WARFRAME Wiki (wiki.warframe.com), images © Digital Extremes",
     "genesis-assets": "WFCD/genesis-assets (Apache-2.0 for the collection), images © Digital Extremes",
@@ -12,8 +12,8 @@
   "families": {
     "mod-frames": {
       "pack": "packs/mod-frames.json",
-      "sha256": "72f43388e379f373c5fd0b96bbe45a72cd9354eee707f7bcf247961c30e9507f",
-      "bytes": 686688,
+      "sha256": "ff78033c164e6b7e96fbf5267223ec1b44d1627d1c4740cdebf08e5432067159",
+      "bytes": 697098,
       "files": {
         "AmalgamBackground": {
           "file": "mod-frames/AmalgamBackground.webp",
@@ -511,6 +511,14 @@
           "h": 26,
           "src": "wiki"
         },
+        "SilverAura": {
+          "file": "mod-frames/SilverAura.png",
+          "sha256": "5cf2050992cecb528e291f670ff85828ed9eb4d7b0efc5115c532e500a3b2568",
+          "bytes": 3884,
+          "w": 52,
+          "h": 45,
+          "src": "wiki"
+        },
         "SilverBackground": {
           "file": "mod-frames/SilverBackground.webp",
           "sha256": "068a78d118f32c33c321e6b45c5104930990c1e1a9ba9a70d6f2c6a9ff1713a1",
@@ -557,6 +565,14 @@
           "bytes": 1662,
           "w": 16,
           "h": 256,
+          "src": "wiki"
+        },
+        "SilverStance": {
+          "file": "mod-frames/SilverStance.png",
+          "sha256": "20e4aff00c0e92fc297a9be7aaefea29ef5bb9c13c056afda3fa725f47a4db02",
+          "bytes": 3863,
+          "w": 52,
+          "h": 45,
           "src": "wiki"
         },
         "SilverTopRightBacker": {
@@ -3270,8 +3286,8 @@
     },
     "damage-types": {
       "pack": "packs/damage-types.json",
-      "sha256": "c67d3d5c46d878899bafdbfc56f7b7d19f05351fff5d3f6d435a804d27270f79",
-      "bytes": 33344,
+      "sha256": "f506631ced35292703530a6261c4c25ebf31e656521bdd8bb1346350e081b644",
+      "bytes": 38183,
       "files": {
         "blast": {
           "file": "damage-types/blast.webp",
@@ -3357,6 +3373,14 @@
           "file": "damage-types/slash.webp",
           "sha256": "f96d413b0ee552d467bfeee5efd1aad6c615236052cd3277bb9a373f466cb1ba",
           "bytes": 1154,
+          "w": 64,
+          "h": 64,
+          "src": "wiki"
+        },
+        "tau": {
+          "file": "damage-types/tau.png",
+          "sha256": "d665eba95b3cf403fb4bb8f224897661181c1b90f175cb559205d661804b3abd",
+          "bytes": 3606,
           "w": 64,
           "h": 64,
           "src": "wiki"

@@ -65,6 +65,8 @@ riven set has no background of its own; the wiki names `SilverBackground.png` fo
 | AuraIcon.webp | IconAura(xWhite).png | https://wiki.warframe.com/images/IconAura%28xWhite%29.png | 2021-08-21 | 256×256 px, 7.9 KB | 64×64 px, 2.0 KB (symbol on top of aura mods, #144) |
 | ExilusIcon.webp | Exilus(xWhite).png | https://wiki.warframe.com/images/Exilus%28xWhite%29.png | 2018-12-12 | 65×41 px, 3.9 KB | 65×41 px, 1.4 KB (symbol on top of exilus mods, #144) |
 | StanceIcon.webp | Stancemodicon(xWhite).png | https://wiki.warframe.com/images/Stancemodicon%28xWhite%29.png | 2024-03-26 | 256×256 px, 6.1 KB | 64×64 px, 1.3 KB (symbol on top of stance mods, #144) |
+| SilverAura.png | SilverAura.png | https://wiki.warframe.com/images/SilverAura.png | 2024-04-29 | 52×45 px, 3.8 KB | 52×45 px, 3.8 KB (PNG, unchanged; dark tab behind the aura symbol, #317, fetched 2026-11-29) |
+| SilverStance.png | SilverStance.png | https://wiki.warframe.com/images/SilverStance.png | 2024-04-29 | 52×45 px, 3.8 KB | 52×45 px, 3.8 KB (PNG, unchanged; dark tab behind the stance symbol, #317, fetched 2026-11-29) |
 
 ## From WFCD/genesis-assets
 

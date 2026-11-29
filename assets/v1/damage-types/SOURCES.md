@@ -27,3 +27,6 @@ TennoDock names it (`DAMAGE_TYPES` in `core/ui/damage-type-icon.tsx`).
 | magnetic.webp | Magnetic | [MagneticSymbol.png](https://wiki.warframe.com/w/File:MagneticSymbol.png) | 64×64 px, 2.2 KB | 64×64 px, 1.4 KB |
 | radiation.webp | Radiation | [RadiationSymbol.png](https://wiki.warframe.com/w/File:RadiationSymbol.png) | 64×64 px, 2.5 KB | 64×64 px, 1.6 KB |
 | viral.webp | Viral | [ViralSymbol.png](https://wiki.warframe.com/w/File:ViralSymbol.png) | 64×64 px, 4.5 KB | 64×64 px, 2.7 KB |
+| tau.png | Tau | [DmgTauSmall64.png](https://wiki.warframe.com/w/File:DmgTauSmall64.png) | 64×64 px, 3.5 KB | 64×64 px, 3.5 KB (PNG, unchanged) |
+
+**Tau** (#317, fetched 2026-11-29 through the MediaWiki API): the 2024 set has no Tau symbol, so `tau.png` is the wiki file `DmgTauSmall64.png` (uploaded 2021-03-26, older set, same colour style). Kept as PNG, every pixel as in the wiki file.
