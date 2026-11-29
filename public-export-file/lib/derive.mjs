@@ -97,6 +97,23 @@ function collectRelics(json) {
 	for (const relic of Object.values(relics)) relic.refinements?.sort((a, b) => REFINEMENTS.indexOf(a) - REFINEMENTS.indexOf(b));
 	return relics;
 }
+// src/core/masterdata/frame-base.ts
+/** Grundwerte eines Eintrags aus `ExportWarframes`, oder undefined, wenn eine der Zahlen fehlt. */
+function readFrameBase(entry) {
+	const health = asNumber(entry["health"]);
+	const shield = asNumber(entry["shield"]);
+	const armor = asNumber(entry["armor"]);
+	const energy = asNumber(entry["power"]);
+	const sprint = asNumber(entry["sprintSpeed"]);
+	if (health === void 0 || shield === void 0 || armor === void 0 || energy === void 0 || sprint === void 0) return void 0;
+	return {
+		health,
+		shield,
+		armor,
+		energy,
+		sprint: Math.round(sprint * 1e3) / 1e3
+	};
+}
 // src/core/masterdata/mods.ts
 /** Polaritäten mit den Codes von DE; dieselben stehen im Inventar (`Polarity[].Value`, `pol` der Rivens). */
 const POLARITIES = [
@@ -191,6 +208,8 @@ function collectMods(json) {
 		if (entry["isUtility"] === true) mod.exilus = true;
 		const set = asString(entry["modSet"]);
 		if (set) mod.set = set;
+		const setValues = asArray(entry["modSetValues"])?.map(asNumber);
+		if (setValues && setValues.length > 0 && setValues.every((value) => value !== void 0)) mod.setValues = setValues.map((value) => Math.round((value ?? 0) * 1e4) / 1e4);
 		if (variant) mod.variant = variant;
 		if (entry["excludeFromCodex"] === true) mod.codex = false;
 		mods[path] = mod;
@@ -358,7 +377,11 @@ function collectItems(file, list, extra) {
 /** Teil des Katalogs aus der englischen Datei `key` (#179). Zusammengesetzt mit `combineDeCatalog`. */
 function collectDeCatalogPart(key, json) {
 	switch (key) {
-		case "warframes": return { items: collectItems("Warframes", entries(json, "ExportWarframes")) };
+		case "warframes": return { items: collectItems("Warframes", entries(json, "ExportWarframes"), (entry, item) => {
+			const frame = entry["productCategory"] === "Suits" ? readFrameBase(entry) : void 0;
+			if (frame) item.frame = frame;
+			return true;
+		}) };
 		case "weapons": return { items: collectItems("Weapons", entries(json, "ExportWeapons"), (entry, item) => {
 			if (!("slot" in entry)) item.noSlot = true;
 			const disposition = asNumber(entry["omegaAttenuation"]);
@@ -460,7 +483,9 @@ const SLOT = "";
 const RANKS = "";
 const VALUES = "";
 const PER_RANK = "";
-/** Tags der 13 Schadensarten im DE-Export → Art. */
+/** Trenner vor der Kompatibilität am Ende (#317), z. B. „Gewehr“; Texte aus Format 3 haben keinen. */
+const COMPAT = "";
+/** Tags der 13 Schadensarten im DE-Export → Art; dazu Tau und Void (#317 B20), die das Spiel ebenfalls mit Symbol zeigt. */
 const DAMAGE_TAGS = {
 	DT_IMPACT_COLOR: "impact",
 	DT_PUNCTURE_COLOR: "puncture",
@@ -474,7 +499,9 @@ const DAMAGE_TAGS = {
 	DT_GAS_COLOR: "gas",
 	DT_MAGNETIC_COLOR: "magnetic",
 	DT_RADIATION_COLOR: "radiation",
-	DT_VIRAL_COLOR: "viral"
+	DT_VIRAL_COLOR: "viral",
+	DT_SENTIENT: "tau",
+	DT_RADIANT_COLOR: "void"
 };
 /** Text eines Rangs: Schadensarten als Marke (`EFFECT_ICON`), alle anderen Tags wie `<LOWER_IS_BETTER>` weg, Zeilen getrimmt. */
 function clean(text) {
@@ -483,9 +510,11 @@ function clean(text) {
 		return type ? "" + type + "" : "";
 	}).split(/\r?\n/).map((line) => line.trim()).filter(Boolean).join("\n");
 }
+/** Zeilen ohne die, die direkt davor schon stand (#317 B22: manche Arcane-Ränge nennen dieselbe Zeile zweimal). */
+const withoutRepeats = (text) => text.split("\n").filter((line, index, lines) => line !== lines[index - 1]).join("\n");
 /** `levelStats` (pro Rang `{ stats: string[] }`) → kompakter Text; ohne Texte `undefined`. */
 function encodeLevelStats(levelStats) {
-	const texts = asArray(levelStats)?.map((rank) => (asArray(asRecord(rank)?.["stats"]) ?? []).filter((line) => typeof line === "string").map(clean).filter(Boolean).join("\n"));
+	const texts = asArray(levelStats)?.map((rank) => withoutRepeats((asArray(asRecord(rank)?.["stats"]) ?? []).filter((line) => typeof line === "string").map(clean).filter(Boolean).join("\n")));
 	if (!texts || texts.every((text) => text === "")) return void 0;
 	const skeletons = texts.map((text) => text.replace(NUMBER, SLOT));
 	if (skeletons.some((skeleton) => skeleton !== skeletons[0])) return PER_RANK + texts.join(RANKS);
@@ -502,10 +531,14 @@ function setBonusLevels(entry) {
 }
 /**
 * Text eines Mods ohne `levelStats` (#126): die Beschreibung, gleich für jeden Rang. So zeigen z. B. die Requiem-Mods ihre
-* Verse und die Peculiar-Mods ihren Effekt (im Export nur `description`). Nur Mods unter `/Lotus/Upgrades/Mods/` und die
-* Peculiar-Mods, damit die Tabelle klein bleibt.
+* Verse und die Peculiar-Mods ihren Effekt (im Export nur `description`). Nur Mods unter `/Lotus/Upgrades/Mods/`, die
+* Peculiar-Mods und seit #317 (B5) die 57 Haltungen (`MeleeTrees`, kurze Texte), damit die Tabelle klein bleibt.
 */
-const DESCRIPTION_PATHS = ["/Lotus/Upgrades/Mods/", "/Lotus/Upgrades/CosmeticEnhancers/Peculiars/"];
+const DESCRIPTION_PATHS = [
+	"/Lotus/Upgrades/Mods/",
+	"/Lotus/Upgrades/CosmeticEnhancers/Peculiars/",
+	"/Lotus/Weapons/Tenno/Melee/MeleeTrees/"
+];
 function descriptionLevels(entry, path) {
 	if (entry["levelStats"] !== void 0 || !DESCRIPTION_PATHS.some((prefix) => path.startsWith(prefix))) return void 0;
 	const description = entry["description"];
@@ -515,13 +548,15 @@ function descriptionLevels(entry, path) {
 /**
 * Alle Effekt-Texte einer Exportdatei in `into`, Pfad → kompakter Text: Listen mit `uniqueName` und `levelStats` (Mods,
 * Arcanes), seit #126 die Set-Boni aus `ExportModSet` (Pfad des Sets, z. B. `…/Sets/Augur/AugurSetMod`) und bei Mods ohne
-* `levelStats` die Beschreibung.
+* `levelStats` die Beschreibung. Seit #317 hängt `compatName` als Kompatibilität am Text (`statsCompat`), nur bei Einträgen
+* mit Text.
 */
 function collectModStats(json, into = {}) {
 	for (const list of Object.values(asRecord(json) ?? {})) for (const entry of asRecords(list) ?? []) {
 		const path = asString(entry["uniqueName"]);
 		const stats = path ? encodeLevelStats(entry["levelStats"] ?? setBonusLevels(entry) ?? descriptionLevels(entry, path)) : void 0;
-		if (path && stats) into[path] = stats;
+		const compat = asString(entry["compatName"])?.trim();
+		if (path && stats) into[path] = compat ? stats + COMPAT + compat : stats;
 	}
 	return into;
 }
@@ -577,11 +612,11 @@ const CATALOG_FILES = {
 	fusionBundles: "ExportFusionBundles"
 };
 /** Teil der Signatur: Ändert sich die Ableitung, entsteht die Tabelle neu, auch bei gleichem DE-Stand. */
-const CATALOG_FORMAT = "catalog-5";
+const CATALOG_FORMAT = "catalog-6";
 /** Farben der Paletten (#75): dieselbe englische Datei wie für die Namen. */
 const PALETTE_FILE = "ExportFlavour";
-/** Effekt-Texte der Mods pro Sprache (#114), eigene Tabelle neben den Namen; seit #126 mit den Set-Boni (Format 3). */
-const MOD_STATS_FORMAT = "modstats-3";
+/** Effekt-Texte der Mods pro Sprache (#114), eigene Tabelle neben den Namen; seit #126 mit den Set-Boni (Format 3), seit #317 mit Kompatibilität und Haltungen (Format 4). */
+const MOD_STATS_FORMAT = "modstats-4";
 const PALETTES_FORMAT = "palettes-1";
 /** Gesamtliste der Kosmetik (#98): dieselbe englische Datei wie für die Namen. */
 const COSMETICS_FILE = "ExportCustoms";
