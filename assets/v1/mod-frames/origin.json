@@ -20,6 +20,12 @@
     "Reset": "genesis-assets",
     "ArchonFrameTop": "tennodock-traced",
     "ArchonFrameBottom": "tennodock-traced",
-    "ArchonSideLight": "tennodock-traced"
+    "ArchonSideLight": "tennodock-traced",
+    "ConclaveMark": "de-export",
+    "SchoolMadurai": "de-export",
+    "SchoolVazarin": "de-export",
+    "SchoolNaramon": "de-export",
+    "SchoolUnairu": "de-export",
+    "SchoolZenurik": "de-export"
   }
 }

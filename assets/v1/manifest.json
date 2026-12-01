@@ -1,7 +1,7 @@
 {
   "format": "tennodock-assets",
   "v": 1,
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-01",
   "sources": {
     "wiki": "WARFRAME Wiki (wiki.warframe.com), images © Digital Extremes",
     "genesis-assets": "WFCD/genesis-assets (Apache-2.0 for the collection), images © Digital Extremes",
@@ -12,8 +12,8 @@
   "families": {
     "mod-frames": {
       "pack": "packs/mod-frames.json",
-      "sha256": "ff78033c164e6b7e96fbf5267223ec1b44d1627d1c4740cdebf08e5432067159",
-      "bytes": 697098,
+      "sha256": "0b2a3b7b8267c802efb0a09c5b9b7821bbc999eb29544bd1901c56fa157ea847",
+      "bytes": 762010,
       "files": {
         "AmalgamBackground": {
           "file": "mod-frames/AmalgamBackground.webp",
@@ -37,6 +37,14 @@
           "bytes": 5601,
           "w": 281,
           "h": 117,
+          "src": "wiki"
+        },
+        "AntivirusFrame": {
+          "file": "mod-frames/AntivirusFrame.webp",
+          "sha256": "add1729e61653a6ac6380885e6bd9e433be466d2b51fc0cc0fba88ae8ae34d9f",
+          "bytes": 5738,
+          "w": 212,
+          "h": 310,
           "src": "wiki"
         },
         "ArcaneBackgroundCommon": {
@@ -159,12 +167,28 @@
           "h": 26,
           "src": "wiki"
         },
+        "ConclaveMark": {
+          "file": "mod-frames/ConclaveMark.webp",
+          "sha256": "9dfc63311aeb6e67ca0980921d6245574dc0d4a157e955fc03602655129e7665",
+          "bytes": 3744,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
         "ExilusIcon": {
           "file": "mod-frames/ExilusIcon.webp",
           "sha256": "faba9b2365de76fd6f206a45d5399a78a915c57a85158767421b662106f2bcd6",
           "bytes": 1462,
           "w": 65,
           "h": 41,
+          "src": "wiki"
+        },
+        "FlawedCracks": {
+          "file": "mod-frames/FlawedCracks.webp",
+          "sha256": "ced6239f897737c241301d7fe8fede4599c0e5a5bf7476849e53cec1eb8486f8",
+          "bytes": 3650,
+          "w": 234,
+          "h": 160,
           "src": "wiki"
         },
         "GalvanizedBackground": {
@@ -415,6 +439,38 @@
           "h": 256,
           "src": "genesis-assets"
         },
+        "PotencyBackground": {
+          "file": "mod-frames/PotencyBackground.webp",
+          "sha256": "ddf4a25bd2f1a362661e1c3665144d8addb97707505a8520596ddf27ee244716",
+          "bytes": 218,
+          "w": 16,
+          "h": 120,
+          "src": "wiki"
+        },
+        "PotencyFrameBottom": {
+          "file": "mod-frames/PotencyFrameBottom.webp",
+          "sha256": "4b91ee6f5124b87558170414c6e6fcd9f10becc393b25a769a142bdbdeb390e3",
+          "bytes": 2440,
+          "w": 226,
+          "h": 90,
+          "src": "wiki"
+        },
+        "PotencyFrameTop": {
+          "file": "mod-frames/PotencyFrameTop.webp",
+          "sha256": "090dfdf5006d4d550676698a7bea8ae2b41c855f9e1582bd865bb985455fede7",
+          "bytes": 1892,
+          "w": 226,
+          "h": 61,
+          "src": "wiki"
+        },
+        "PotencySideLight": {
+          "file": "mod-frames/PotencySideLight.webp",
+          "sha256": "8ab844478ad6f52ad184a12ee3effc6620573ef9b1d17820bb0b6e5336366f95",
+          "bytes": 112,
+          "w": 16,
+          "h": 16,
+          "src": "wiki"
+        },
         "RankCompleteLine": {
           "file": "mod-frames/RankCompleteLine.png",
           "sha256": "a4c72603a5fa3e89ef98256daaddb75ff70ee4de0824e2f009a11a77ec63981a",
@@ -511,6 +567,46 @@
           "h": 26,
           "src": "wiki"
         },
+        "SchoolMadurai": {
+          "file": "mod-frames/SchoolMadurai.webp",
+          "sha256": "5324ea7624e05f092efdcffa99f665eda32253c95c32cfc1adddb513ee981c47",
+          "bytes": 930,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
+        "SchoolNaramon": {
+          "file": "mod-frames/SchoolNaramon.webp",
+          "sha256": "cbc771b2c5c71b9d94dfcdd839c1df9a71cb163f9cfdf7ecc17d00165cbda7d0",
+          "bytes": 1034,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
+        "SchoolUnairu": {
+          "file": "mod-frames/SchoolUnairu.webp",
+          "sha256": "26105a5e6e7db9eca669ec6a90510458a9298a696daf6d99efd2b94608c9554f",
+          "bytes": 1036,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
+        "SchoolVazarin": {
+          "file": "mod-frames/SchoolVazarin.webp",
+          "sha256": "8cf72bdabdcb3c95972ad2f6a14fbff85b63b80906f1c7d15498ed7e7b638e1d",
+          "bytes": 932,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
+        "SchoolZenurik": {
+          "file": "mod-frames/SchoolZenurik.webp",
+          "sha256": "76726c63025df1a39aea6d3770265db5a1d5bc311e28032756a243798eee550f",
+          "bytes": 878,
+          "w": 64,
+          "h": 64,
+          "src": "de-export"
+        },
         "SilverAura": {
           "file": "mod-frames/SilverAura.png",
           "sha256": "5cf2050992cecb528e291f670ff85828ed9eb4d7b0efc5115c532e500a3b2568",
@@ -589,6 +685,62 @@
           "bytes": 1336,
           "w": 64,
           "h": 64,
+          "src": "wiki"
+        },
+        "TektolystFrameBottom": {
+          "file": "mod-frames/TektolystFrameBottom.webp",
+          "sha256": "4b7c73f85d416659b84aee1b4660652d7b8525c82bbceb1dfae4ff127d1454b1",
+          "bytes": 7676,
+          "w": 279,
+          "h": 90,
+          "src": "wiki"
+        },
+        "TektolystFrameTop": {
+          "file": "mod-frames/TektolystFrameTop.webp",
+          "sha256": "726b8cc830c047c175f1c9e89d6643ea9495c58d766ce01c5602e3e555745539",
+          "bytes": 8708,
+          "w": 279,
+          "h": 120,
+          "src": "wiki"
+        },
+        "TektolystSideLight": {
+          "file": "mod-frames/TektolystSideLight.webp",
+          "sha256": "9629ea27008c0360fa65848c27cc6747f19690de15f7a6e498d1ea6b11055e9d",
+          "bytes": 156,
+          "w": 40,
+          "h": 32,
+          "src": "wiki"
+        },
+        "TomeBackground": {
+          "file": "mod-frames/TomeBackground.webp",
+          "sha256": "dd1f4d852ec6edb3b967a8d53568f3b66fabdf4d6b78ecd0f5282c8fe2c3e56a",
+          "bytes": 1100,
+          "w": 234,
+          "h": 29,
+          "src": "wiki"
+        },
+        "TomeFrameBottom": {
+          "file": "mod-frames/TomeFrameBottom.webp",
+          "sha256": "039991a2dfec1877cdccbd8a99063afd2e2b5b8142f28e0b4177f154f1725bf1",
+          "bytes": 3568,
+          "w": 270,
+          "h": 78,
+          "src": "wiki"
+        },
+        "TomeFrameTop": {
+          "file": "mod-frames/TomeFrameTop.webp",
+          "sha256": "72d0b3fff9a1e5b3b4a93cfcd9b332cdfc038405707aedc5a8a62e649dec1702",
+          "bytes": 4096,
+          "w": 270,
+          "h": 64,
+          "src": "wiki"
+        },
+        "TomeSideLight": {
+          "file": "mod-frames/TomeSideLight.webp",
+          "sha256": "2dbd2e38e160f82ee23b2cd93804e4ed09758bba66f5b471d1f2b64f81d4c121",
+          "bytes": 134,
+          "w": 20,
+          "h": 16,
           "src": "wiki"
         },
         "UmbraFrameBottom": {

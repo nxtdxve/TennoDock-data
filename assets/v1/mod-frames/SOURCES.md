@@ -152,3 +152,31 @@ the maintainer) in the format and position of the Legendary parts, so they sit i
 Not taken: the set emblems `…Header.png` (Digital Extremes serves all 19 at runtime), the duplicates `AvionicModsFrame…`,
 the Plexus frames `Avionic…` (not used yet), `RadialButtonOn/Off`, `ImmortalRuneGlowEmpty/Slash`, `RequiemModDamage` and
 the riven parts `Omega…` (TennoDock keeps the wiki parts `Riven…`).
+
+## Special cards (made for TennoDock, #321)
+
+Tektolyst, Tome, Antivirus and Potency cards have no frame parts on the wiki (`Mod/Assets`) or in WFCD/genesis-assets. These parts were made on 2026-11-30 for TennoDock (approved by the maintainer) like the Umbra parts: the per-pixel median of all wiki card images of a kind (`https://wiki.warframe.com/images/<Name>Mod.png`, fetched 2026-11-30), so that mod image and text drop out, computed in the browser and converted to WebP. The Flawed cracks are the median of the brightness difference between Flawed and normal mod cards (Digital Extremes uses the same image for both). The Conclave mark and the Focus school symbols are Digital Extremes Public Export images, scaled.
+
+| File | Size (px) | Bytes | Source | Licence |
+|---|---|---|---|---|
+| TektolystFrameTop.webp | 279 × 120 | 8708 | Per-pixel median of the 9 common Tektolyst card images on the WARFRAME Wiki (`<Name>Mod.png`), card interior made transparent, cartouche emptied | CC BY-NC-SA 3.0 (WARFRAME Wiki), images © Digital Extremes |
+| TektolystFrameBottom.webp | 279 × 90 | 7676 | Same median, panel and tab made transparent, rank lights painted over | as above |
+| TektolystSideLight.webp | 40 × 32 | 156 | Same median, column median of the right rail | as above |
+| TomeFrameTop.webp | 270 × 64 | 4096 | Per-pixel median of the 8 Tome card images on the Wiki, gold parts only | as above |
+| TomeFrameBottom.webp | 270 × 78 | 3568 | Same median, gold parts only, tab removed | as above |
+| TomeSideLight.webp | 20 × 16 | 134 | Same median, column median of the card edge | as above |
+| TomeBackground.webp | 234 × 29 | 1100 | Second-darkest pixel of the 8 Tome cards (glyph background without text), a band of two glyph lines, tiles vertically | as above |
+| AntivirusFrame.webp | 212 × 310 | 5738 | Per-pixel median of the 8 Antivirus card images on the Wiki, icon, text, charges and label filled from the surrounding board | as above |
+| PotencyFrameTop.webp | 226 × 61 | 1892 | Per-pixel median of the 5 Potency card images on the Wiki, frame only | as above |
+| PotencyFrameBottom.webp | 226 × 90 | 2440 | Same median, frame only, charges painted over | as above |
+| PotencySideLight.webp | 16 × 16 | 112 | Same median, column median of the right rim | as above |
+| PotencyBackground.webp | 16 × 120 | 218 | Same median, colour of the panel per row (gradient) | as above |
+| FlawedCracks.webp | 234 × 160 | 3650 | Median of the brightness difference Flawed minus normal mod over 79 Wiki card pairs (DE uses the same image for both), white with alpha | as above |
+| ConclaveMark.webp | 64 × 64 | 3744 | DE Public Export, `FactionSigilConclave.png` (via `…SyndicateSigilConclaveA`), scaled | © Digital Extremes, Public Export |
+| SchoolMadurai.webp | 64 × 64 | 930 | DE Public Export, `FocusLensMadurai.png`, scaled | © Digital Extremes, Public Export |
+| SchoolVazarin.webp | 64 × 64 | 932 | DE Public Export, `FocusLensVazarin.png`, scaled | as above |
+| SchoolNaramon.webp | 64 × 64 | 1034 | DE Public Export, `FocusLensNaramon.png`, scaled | as above |
+| SchoolUnairu.webp | 64 × 64 | 1036 | DE Public Export, `FocusLensUnairu.png`, scaled | as above |
+| SchoolZenurik.webp | 64 × 64 | 878 | DE Public Export, `FocusLensZenurik.png`, scaled | as above |
+
+19 files, 48,042 bytes. Pack `packs/mod-frames.json`: 697,098 → 762,010 bytes (limit 1 MB).
