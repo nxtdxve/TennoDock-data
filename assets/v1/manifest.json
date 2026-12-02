@@ -1,7 +1,7 @@
 {
   "format": "tennodock-assets",
   "v": 1,
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-02",
   "sources": {
     "wiki": "WARFRAME Wiki (wiki.warframe.com), images © Digital Extremes",
     "genesis-assets": "WFCD/genesis-assets (Apache-2.0 for the collection), images © Digital Extremes",
@@ -12,8 +12,8 @@
   "families": {
     "mod-frames": {
       "pack": "packs/mod-frames.json",
-      "sha256": "0b2a3b7b8267c802efb0a09c5b9b7821bbc999eb29544bd1901c56fa157ea847",
-      "bytes": 762010,
+      "sha256": "4be512495b8e95b29a3995e59e61a78380c863dfd2d6a364c89e3c3d9c1d187a",
+      "bytes": 903897,
       "files": {
         "AmalgamBackground": {
           "file": "mod-frames/AmalgamBackground.webp",
@@ -41,8 +41,8 @@
         },
         "AntivirusFrame": {
           "file": "mod-frames/AntivirusFrame.webp",
-          "sha256": "add1729e61653a6ac6380885e6bd9e433be466d2b51fc0cc0fba88ae8ae34d9f",
-          "bytes": 5738,
+          "sha256": "968de5fd94767ec40dfd2650b5c31b59a0c555617b206449b2eb4a4d7f186682",
+          "bytes": 8308,
           "w": 212,
           "h": 310,
           "src": "wiki"
@@ -185,10 +185,10 @@
         },
         "FlawedCracks": {
           "file": "mod-frames/FlawedCracks.webp",
-          "sha256": "ced6239f897737c241301d7fe8fede4599c0e5a5bf7476849e53cec1eb8486f8",
-          "bytes": 3650,
+          "sha256": "f2b18a76a1bd2428274c61f81779efe2de49cd8da765b9f48a6103ed4689ce36",
+          "bytes": 5208,
           "w": 234,
-          "h": 160,
+          "h": 214,
           "src": "wiki"
         },
         "GalvanizedBackground": {
@@ -447,6 +447,22 @@
           "h": 120,
           "src": "wiki"
         },
+        "PotencyBoard": {
+          "file": "mod-frames/PotencyBoard.webp",
+          "sha256": "8027826093fe99a1cf15a63d154cc6565a5029c717397d522da1e3465b73c158",
+          "bytes": 6452,
+          "w": 226,
+          "h": 330,
+          "src": "wiki"
+        },
+        "PotencyField": {
+          "file": "mod-frames/PotencyField.webp",
+          "sha256": "4606e12dd7e898a4aa3ea75fabfddbcf6839a7d3aa61293b1d6cb5b7a15a18ba",
+          "bytes": 3528,
+          "w": 192,
+          "h": 155,
+          "src": "wiki"
+        },
         "PotencyFrameBottom": {
           "file": "mod-frames/PotencyFrameBottom.webp",
           "sha256": "4b91ee6f5124b87558170414c6e6fcd9f10becc393b25a769a142bdbdeb390e3",
@@ -461,6 +477,14 @@
           "bytes": 1892,
           "w": 226,
           "h": 61,
+          "src": "wiki"
+        },
+        "PotencyGlass": {
+          "file": "mod-frames/PotencyGlass.webp",
+          "sha256": "6dc69701994dee257494d09dd37693814e397430f1641f360239993338c9c1ba",
+          "bytes": 6592,
+          "w": 198,
+          "h": 190,
           "src": "wiki"
         },
         "PotencySideLight": {
@@ -687,18 +711,42 @@
           "h": 64,
           "src": "wiki"
         },
+        "TektolystBoard": {
+          "file": "mod-frames/TektolystBoard.webp",
+          "sha256": "30399920d879b55d46f36a93aae659bc8bf1a2d6cde68a4d820ee0bfefacffb3",
+          "bytes": 19960,
+          "w": 279,
+          "h": 390,
+          "src": "wiki"
+        },
+        "TektolystBoardRare": {
+          "file": "mod-frames/TektolystBoardRare.webp",
+          "sha256": "464bee651f59ddee450aba78179cb1e55751c702a1b05753c36c81e9590e79c2",
+          "bytes": 22748,
+          "w": 279,
+          "h": 390,
+          "src": "wiki"
+        },
+        "TektolystBoardUncommon": {
+          "file": "mod-frames/TektolystBoardUncommon.webp",
+          "sha256": "3b7be63372094cdc51d42bc499e8d0c077b18e80b3fd2333fd20e213fdaf00ae",
+          "bytes": 21436,
+          "w": 279,
+          "h": 390,
+          "src": "wiki"
+        },
         "TektolystFrameBottom": {
           "file": "mod-frames/TektolystFrameBottom.webp",
-          "sha256": "4b7c73f85d416659b84aee1b4660652d7b8525c82bbceb1dfae4ff127d1454b1",
-          "bytes": 7676,
+          "sha256": "0b6b61f7a3451ffcd0131fa2afeb673299feb6433d5e66dc3ceb55dfff56c217",
+          "bytes": 7432,
           "w": 279,
           "h": 90,
           "src": "wiki"
         },
         "TektolystFrameTop": {
           "file": "mod-frames/TektolystFrameTop.webp",
-          "sha256": "726b8cc830c047c175f1c9e89d6643ea9495c58d766ce01c5602e3e555745539",
-          "bytes": 8708,
+          "sha256": "f6c9e1147252df96265fa4f543d250d28d2a7edeb421003be37b8a32dc1366a7",
+          "bytes": 11626,
           "w": 279,
           "h": 120,
           "src": "wiki"
@@ -719,6 +767,14 @@
           "h": 29,
           "src": "wiki"
         },
+        "TomeBoard": {
+          "file": "mod-frames/TomeBoard.webp",
+          "sha256": "11713df50bbc3d74ec50aa169f0ed759740498b0beea7b138e31662c008b7669",
+          "bytes": 16934,
+          "w": 270,
+          "h": 366,
+          "src": "wiki"
+        },
         "TomeFrameBottom": {
           "file": "mod-frames/TomeFrameBottom.webp",
           "sha256": "039991a2dfec1877cdccbd8a99063afd2e2b5b8142f28e0b4177f154f1725bf1",
@@ -729,10 +785,18 @@
         },
         "TomeFrameTop": {
           "file": "mod-frames/TomeFrameTop.webp",
-          "sha256": "72d0b3fff9a1e5b3b4a93cfcd9b332cdfc038405707aedc5a8a62e649dec1702",
-          "bytes": 4096,
+          "sha256": "29e528f9e5a1adfa1d219bf59e4da14d8ae503ca83f03b0286e57713bcd00c41",
+          "bytes": 4516,
           "w": 270,
           "h": 64,
+          "src": "wiki"
+        },
+        "TomeRankLine": {
+          "file": "mod-frames/TomeRankLine.webp",
+          "sha256": "a69c72bd3a45e4c7719cf904903467ebc10dd164ef36f3e1067f8b4491b97775",
+          "bytes": 1274,
+          "w": 114,
+          "h": 22,
           "src": "wiki"
         },
         "TomeSideLight": {
