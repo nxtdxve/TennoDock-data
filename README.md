@@ -977,3 +977,54 @@ name it shows the event's currency instead.
 - `events-file/`: the script (Node 20 or newer, no dependencies), the rules for event keys (`lib/event-names.mjs`) and
   the tests: `node --test "events-file/**/*.test.mjs"`. Run it locally with `node events-file/build.mjs`.
 - `.github/workflows/events.yml`: the workflow every 6 hours. Run it by hand under *Actions › Event names › Run workflow*.
+
+## Sortie names
+
+`sorties/v1/names.json` holds the names of the Sortie and Archon Hunt bosses and of the Sortie modifiers, such as
+*Councilor Vay Hek* or *Energy Reduction*. The game's world state names them only by a key (`Sorties[].Boss`,
+`Variants[].modifierType`); Digital Extremes publishes no text for it. TennoDock looks the key up in this file to show the
+boss, its faction and the modifier of each mission. Without a name it shows a readable form of the key instead.
+
+- **Source:** `data/sortieData.json` and `data/de/sortieData.json` of
+  [WFCD warframe-worldstate-data](https://github.com/WFCD/warframe-worldstate-data). Descriptions are not copied.
+- **License:** WFCD warframe-worldstate-data is licensed under the
+  [MIT License](https://github.com/WFCD/warframe-worldstate-data/blob/master/LICENSE), copyright Matej Voboril. This file
+  is an extract of it; the file names its source and the license.
+- **Updated:** once a day (03:19 UTC). A new file is written only when a name is added or changes (same file, same ETag,
+  no new download in the app). Entries are never removed. The German names are a community translation by WFCD; whether
+  they match the game's texts is unconfirmed.
+- TennoDock is not affiliated with Digital Extremes or WFCD.
+
+### Format (version 1)
+
+```json
+{
+  "format": "tennodock-sortie-names",
+  "v": 1,
+  "asOf": "2026-12-04",
+  "generatedAt": "2026-12-04T03:19:07Z",
+  "source": "github.com/WFCD/warframe-worldstate-data",
+  "license": "MIT",
+  "bosses": {
+    "SORTIE_BOSS_HEK": { "en": "Councilor Vay Hek", "faction": "FC_GRINEER" }
+  },
+  "modifiers": {
+    "SORTIE_MODIFIER_LOW_ENERGY": { "en": "Energy Reduction", "de": "reduzierte Energie" }
+  }
+}
+```
+
+- Keys are exactly those of the world state: `SORTIE_BOSS_…` for bosses, `SORTIE_MODIFIER_…` for modifiers.
+- `en` is always there. `de` is there only when the German name differs; otherwise apps show `en`.
+- `faction` (bosses only) is the faction key of the world state: `FC_CORPUS`, `FC_GRINEER`, `FC_INFESTATION`, `FC_OROKIN` or
+  `FC_NARMER`. A faction the script does not know is left out and logged.
+- Names are plain text, at most 80 characters, without control characters.
+- `asOf` is the day of the last change. A run that reads fewer than 15 English bosses or fewer than 20 modifiers fails and
+  keeps the file as it was. A German file that cannot be read is logged; the run goes on with English and the German
+  names already in the file. An incompatible change gets a new folder (`sorties/v2/`).
+
+### Other files
+
+- `sorties-file/`: the script (Node 20 or newer, no dependencies), the rules for the names (`lib/sortie-names.mjs`) and the
+  tests: `node --test "sorties-file/**/*.test.mjs"`. Run it locally with `node sorties-file/build.mjs`.
+- `.github/workflows/sorties.yml`: the daily workflow. Run it by hand under *Actions › Sortie names › Run workflow*.

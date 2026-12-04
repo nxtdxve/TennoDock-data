@@ -1,0 +1,56 @@
+# Namen der Sortie-Bosse und -Modifier für TennoDock (#333): baut `sorties/v1/names.json` aus `sortieData.json` von WFCD
+# `warframe-worldstate-data` (MIT, Englisch und Deutsch), einmal am Tag.
+# Zwei Abrufe pro Lauf; ein Commit nur, wenn ein Name dazukommt oder sich ändert.
+# Im TennoDock-Repo liegt dieser Ordner unter `tools/tennodock-data/` (1:1 der Inhalt des Daten-Repos) und läuft dort nicht.
+# Doku: docs/pakete/333-today.md im App-Repo.
+name: Sortie names
+
+on:
+  schedule:
+    # Einmal am Tag, abseits der anderen Läufe (Events 01:41, Promo-Codes 01:11, Rivens 01:23, KIM 05:43, Geheimnisse 05:17).
+    - cron: '19 3 * * *'
+  # Von Hand: Actions › Sortie names › Run workflow, oder `gh workflow run sorties.yml -R nxtdxve/TennoDock-data`.
+  workflow_dispatch:
+  # Eine Änderung am Skript gilt sofort. Commits des Workflows selbst (GITHUB_TOKEN) lösen keinen neuen Lauf aus.
+  push:
+    branches: [main]
+    paths:
+      - 'sorties-file/**'
+      - '.github/workflows/sorties.yml'
+
+permissions:
+  contents: write # Dateien committen
+
+concurrency:
+  group: sorties
+  cancel-in-progress: false
+
+jobs:
+  sorties:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Test
+        run: node --test "sorties-file/**/*.test.mjs"
+      - name: Build
+        id: build
+        run: node sorties-file/build.mjs
+      - name: Commit
+        # Werte aus dem Lauf nur über die Umgebung, nie als Ausdruck direkt im Befehl (Script-Injection). Das Skript prüft sie
+        # zusätzlich streng (`outputLines`: Datum, ganze Zahlen).
+        env:
+          AS_OF: ${{ steps.build.outputs.asOf }}
+          BOSSES: ${{ steps.build.outputs.bosses }}
+          MODIFIERS: ${{ steps.build.outputs.modifiers }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sorties
+          if git diff --cached --quiet; then echo 'Nothing new'; exit 0; fi
+          git commit -m "Sortie names $AS_OF ($BOSSES bosses, $MODIFIERS modifiers)"
+          # Läuft ein anderer Workflow gerade auch, einmal auf den neuen Stand setzen und erneut versuchen.
+          git push || { git pull --rebase origin main && git push; }
