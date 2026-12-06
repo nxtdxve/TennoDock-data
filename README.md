@@ -655,6 +655,22 @@ role builds that make sense for it (farm, support, speed …). TennoDock fills t
 - **Updated:** with each change of the templates. An incompatible change gets a new folder (`builds/v2/`).
 - **Traffic:** the app fetches it at most once a day with `ETag`, and only while its beta part "Build library" is on.
 
+## Incarnon order
+
+`incarnon/v1/ranking.json` holds the order in which TennoDock suggests the Incarnon Genesis adapters of The Circuit
+(Steel Path), best first. TennoDock recommends the two best adapters of the week that the player is still missing.
+
+- **Format:** `{ "format": "incarnon-ranking-1", "asOf": "YYYY-MM-DD", "order": [tokens] }`. A token is the weapon part
+  of the adapter's game path (`…/LatronIncarnonUnlocker` → `Latron`). Adapters not in the list come last, in the game's
+  order.
+- **Source:** TennoDock's own order, a consensus of public community tier lists; Digital Extremes publishes no numbers on
+  this. Written in the TennoDock app repository (`src/modules/incarnon/ranking/ranking.json`, #338). The app has the same
+  file built in and uses the newer of both (`asOf`). This repository only publishes the file, without whitespace.
+- **Updated:** by hand when the order changes, for example after a balance update. An incompatible change gets a new folder
+  (`incarnon/v2/`).
+- **Traffic:** the app fetches it at most once every 7 days with `ETag`, only while its Incarnon page is open and the beta
+  part "Ranking" is on.
+
 ## Item sources
 
 `sources/v1/` holds where to find items that the game data does not tell: the place of every lore fragment, Somachord
