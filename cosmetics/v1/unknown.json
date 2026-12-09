@@ -1,7 +1,7 @@
 {
  "format": "tennodock-cosmetics-unknown",
  "v": 1,
- "asOf": "2026-11-15",
+ "asOf": "2026-12-09",
  "items": {
   "/Lotus/Characters/Tenno/Accessory/Scarves/U17IntermScarf/IridosUdyatSkin/UdyatPrimeGamingSyandana": {
    "since": "2026-11-15",
@@ -87,13 +87,45 @@
    "since": "2026-11-15",
    "name": "True Master"
   },
+  "/Lotus/Types/Items/Titles/AllLegacyTrialsTitle": {
+   "since": "2026-12-09",
+   "name": "Tried and True Honoria."
+  },
+  "/Lotus/Types/Items/Titles/EvilBaroTitle": {
+   "since": "2026-12-09",
+   "name": "The Haunted Honoria"
+  },
+  "/Lotus/Types/Items/Titles/GolemTrialsTitle": {
+   "since": "2026-12-09",
+   "name": "The Final Verdict Honoria"
+  },
+  "/Lotus/Types/Items/Titles/GrineerNightmareTrialsTitle": {
+   "since": "2026-12-09",
+   "name": "Vay Hek's Nightmare Honoria"
+  },
+  "/Lotus/Types/Items/Titles/GrineerTrialsTitle": {
+   "since": "2026-12-09",
+   "name": "Retributor Honoria"
+  },
   "/Lotus/Types/Items/Titles/GuardianTitle": {
    "since": "2026-11-15",
    "name": "Make Your Own Fate Honoria"
   },
+  "/Lotus/Types/Items/Titles/IcebladeTitle": {
+   "since": "2026-12-09",
+   "name": "The Legend of the Void Honoria"
+  },
+  "/Lotus/Types/Items/Titles/MoonDevourerTitle": {
+   "since": "2026-12-09",
+   "name": "Moon Devourer Honoria"
+  },
   "/Lotus/Types/Items/Titles/NemesisOfErisTitle": {
    "since": "2026-11-15",
    "name": "Nemesis Of Eris Honoria"
+  },
+  "/Lotus/Types/Items/Titles/RailmakerTitle": {
+   "since": "2026-12-09",
+   "name": "Railmaker Honoria"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageArborealKeyGlyph": {
    "since": "2026-11-15",
@@ -118,6 +150,10 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageBuriedDebts": {
    "since": "2026-11-15",
    "name": "Buried Debts Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCarryTheFire": {
+   "since": "2026-12-09",
+   "name": "Carry The Fire with Sprite!"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageChatModerator": {
    "since": "2026-11-15",
@@ -667,17 +703,17 @@
    "since": "2026-11-15",
    "name": "Mulciber Knee Plate"
   },
-  "/Lotus/Upgrades/Skins/Armor/SentNewWarArmor/SentNewWarArmorA": {
-   "since": "2026-11-15",
-   "name": "Naktavyre Shoulder Armor"
+  "/Lotus/Upgrades/Skins/Armor/Opula/OpulaArmorA": {
+   "since": "2026-12-09",
+   "name": "Opula Shoulder Armor"
   },
-  "/Lotus/Upgrades/Skins/Armor/SentNewWarArmor/SentNewWarArmorC": {
-   "since": "2026-11-15",
-   "name": "Naktavyre Chest Armor"
+  "/Lotus/Upgrades/Skins/Armor/Opula/OpulaArmorC": {
+   "since": "2026-12-09",
+   "name": "Opula Chest Armor"
   },
-  "/Lotus/Upgrades/Skins/Armor/SentNewWarArmor/SentNewWarArmorL": {
-   "since": "2026-11-15",
-   "name": "Naktavyre Leg Armor"
+  "/Lotus/Upgrades/Skins/Armor/Opula/OpulaArmorL": {
+   "since": "2026-12-09",
+   "name": "Opula Leg Armor"
   },
   "/Lotus/Upgrades/Skins/Armor/Sundial/SundialA": {
    "since": "2026-11-15",
@@ -991,6 +1027,10 @@
    "since": "2026-11-15",
    "name": "H-09 Apex Turret Sumdali"
   },
+  "/Lotus/Upgrades/Skins/Liset/CryobellHoodOrnament": {
+   "since": "2026-12-09",
+   "name": "Cryobell Sumdali"
+  },
   "/Lotus/Upgrades/Skins/Liset/Gyroscope/LisetGyroscopeSkinPrimeTrader": {
    "since": "2026-11-15",
    "name": "Xiphos Prisma Skin"
@@ -1066,6 +1106,10 @@
   "/Lotus/Upgrades/Skins/MeleeDangles/MoonWarfanSugatraMeleeDangle": {
    "since": "2026-11-15",
    "name": "Renayla Sugatra"
+  },
+  "/Lotus/Upgrades/Skins/MeleeDangles/PumpkinMeleeDangle": {
+   "since": "2026-12-09",
+   "name": "Jack O'Naut Keychain Sugatra"
   },
   "/Lotus/Upgrades/Skins/MeleeDangles/SarynDeluxeMeleeDangle": {
    "since": "2026-11-15",
@@ -1426,6 +1470,10 @@
   "/Lotus/Upgrades/Skins/Weapons/Rapier/CrpRapierSkin": {
    "since": "2026-11-15",
    "name": "Rapier Tributaker Skin"
+  },
+  "/Lotus/Upgrades/Skins/Weapons/Rapier/IcebladeRapierSkin": {
+   "since": "2026-12-09",
+   "name": "Neote Rapier Skin"
   },
   "/Lotus/Upgrades/Skins/Weapons/Rapier/TnLotusRapierSkin": {
    "since": "2026-11-15",
