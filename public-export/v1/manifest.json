@@ -1,74 +1,74 @@
 {
  "format": "tennodock-public-export",
  "v": 1,
- "generatedAt": "2026-11-29T18:27:38Z",
+ "generatedAt": "2026-12-11T01:54:26Z",
  "index": {
-  "en": "7dd4d9a10aed3b47",
-  "de": "f6fc5cdf71a60ef0"
+  "en": "c7dbc44461be1b29",
+  "de": "421c48bafb455b01"
  },
  "parts": {
   "catalog/fusionBundles": {
-   "entry": "ExportFusionBundles_en.json!00_hUiYYnklWYlkgXXWeNhmng",
+   "entry": "ExportFusionBundles_en.json!00_cGM3OiAuvPHi0qGNdGoCnQ",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/fusionBundles.e8a34acf0ad60384.json",
-   "sha256": "e8a34acf0ad6038402cc81d1d94ce19529da64464ca076885a8856ddd33a22d9",
-   "bytes": 3631
+   "file": "parts/catalog/fusionBundles.f61cbfd80d75e7ea.json",
+   "sha256": "f61cbfd80d75e7ea22d0f6ae5a9087c3e7752ae50cff2bbbd0f7da05d133392e",
+   "bytes": 3705
   },
   "catalog/recipes": {
-   "entry": "ExportRecipes_en.json!00_oac+LCAtIyqDxZF8Qe1ZZA",
+   "entry": "ExportRecipes_en.json!00_IjkQrzzS88rNZeJpH6sHrQ",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/recipes.e4716a74be2e45c6.json",
-   "sha256": "e4716a74be2e45c6ff130f7305356a9699870b7a9f7b9c1a780df7e2b05cfcff",
-   "bytes": 970071
+   "file": "parts/catalog/recipes.0d374c6830de7f85.json",
+   "sha256": "0d374c6830de7f8557ecb4ec10de3b5e829e84ded31c83a1ed2bbc11d5ee1131",
+   "bytes": 986811
   },
   "catalog/relics": {
-   "entry": "ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A",
+   "entry": "ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/relics.c942dbb2398a8b7f.json",
-   "sha256": "c942dbb2398a8b7f1e6f1d26a497d4d15a2392487d61634aa5759f790b50764d",
-   "bytes": 599813
+   "file": "parts/catalog/relics.f9c3ecf62b339450.json",
+   "sha256": "f9c3ecf62b33945030a902bce7d3e2cfcc4bdd1468cc5fba3cb3957196d9435b",
+   "bytes": 629583
   },
   "catalog/resources": {
-   "entry": "ExportResources_en.json!00_AIngbzxhVpxhDwXhkSq6bA",
+   "entry": "ExportResources_en.json!00_PLmxXG9rb93wqadSCPP-RA",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/resources.b1b353d7d55c4994.json",
-   "sha256": "b1b353d7d55c4994545cefff82c3b466a322033f465f959187c3099b0d011c3a",
-   "bytes": 47413
+   "file": "parts/catalog/resources.cf620a036cbb033e.json",
+   "sha256": "cf620a036cbb033e15e387154a8651159de84e379c9e9f84f4785908ab2799c8",
+   "bytes": 48294
   },
   "catalog/sentinels": {
-   "entry": "ExportSentinels_en.json!00_8iGr2T9MTskXt5zeKEVNmQ",
+   "entry": "ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/sentinels.e813e26897378d09.json",
-   "sha256": "e813e26897378d099950e7da6244869b68f5c7a21a7795082f49bd82ed0adef4",
-   "bytes": 3783
+   "file": "parts/catalog/sentinels.d4499c7ff6bb6ff4.json",
+   "sha256": "d4499c7ff6bb6ff4aeb8d4dadee7b6e4c13175ea37380bdfebd348f194f83818",
+   "bytes": 3879
   },
   "catalog/upgrades": {
-   "entry": "ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA",
+   "entry": "ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/upgrades.5d5685ca4582652f.json",
-   "sha256": "5d5685ca4582652f433b6ab45935feaa5f253c6527ef2de775f82b44add395d3",
-   "bytes": 297628
+   "file": "parts/catalog/upgrades.1d801ea4bd09b572.json",
+   "sha256": "1d801ea4bd09b5720a64c815fefd373ffdc5f65a5d1fc7578e8c70b3cf629cd5",
+   "bytes": 302120
   },
   "catalog/warframes": {
-   "entry": "ExportWarframes_en.json!00_AIDVHigS64IrZQVY2GdWfg",
+   "entry": "ExportWarframes_en.json!00_-o+iVPTB1PNWoj1nuo00qw",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/warframes.2d4cbf2c4a6ed6ea.json",
-   "sha256": "2d4cbf2c4a6ed6eaa418943ed9721010570633f313d06d937bcc359dcaa4bdd5",
-   "bytes": 21359
+   "file": "parts/catalog/warframes.ed88b47fdc2b330c.json",
+   "sha256": "ed88b47fdc2b330c4702abc7b8a34229703d0a34ffe096b5bde00495fa9dd0c2",
+   "bytes": 21710
   },
   "catalog/weapons": {
-   "entry": "ExportWeapons_en.json!00_Lp7tYn3OPr4R3amRyHcSaA",
+   "entry": "ExportWeapons_en.json!00_m--JDprMmNiS9CcH+ppE4Q",
    "format": "catalog-6/part-1",
-   "file": "parts/catalog/weapons.9211501c6b0c2821.json",
-   "sha256": "9211501c6b0c28210a12535d7d2999a6db4add3ba6ee1166154da40ca35f47e5",
-   "bytes": 121125
+   "file": "parts/catalog/weapons.e1a21bf570e67932.json",
+   "sha256": "e1a21bf570e67932c96e7fb85ec90ccfbd91ab83f6ea85a0b3dfd1277a89fb57",
+   "bytes": 122267
   },
   "cosmetics": {
-   "entry": "ExportCustoms_en.json!00_FtAAUKgb6W6tkcdqlAFUqA",
+   "entry": "ExportCustoms_en.json!00_30mMlqxK5a-VVP9Fw-DQCw",
    "format": "cosmetics-1",
-   "file": "parts/cosmetics.4e89740a7c8cb2d6.json",
-   "sha256": "4e89740a7c8cb2d6dfb164fa70e9df491692737ed6869164c4d094a238a5c5d9",
-   "bytes": 261802
+   "file": "parts/cosmetics.bcbf7731aadcfd92.json",
+   "sha256": "bcbf7731aadcfd92924e4fefad306da58c39127e1a97f3f89465b27fe52a3ba8",
+   "bytes": 266729
   },
   "drones": {
    "entry": "ExportDrones_en.json!00_-2N+QHfciQUZhljJlrdz-w",
@@ -78,46 +78,46 @@
    "bytes": 402
   },
   "images": {
-   "entry": "ExportManifest.json!00_y10Y6QId+-io-dCB3GMEmg",
+   "entry": "ExportManifest.json!00_tEKZOitYpQs9Zf9-CMIuxg",
    "format": "images-1",
-   "file": "parts/images.615bd5e436a6d083.json",
-   "sha256": "615bd5e436a6d083790a00656ba11c981d4dc6ded9ec30c649cdeba32c24a461",
-   "bytes": 3173285
+   "file": "parts/images.33551ff08b87077c.json",
+   "sha256": "33551ff08b87077c64463208b0a2bb7f912602f81b84c79edc90d2e9568a9207",
+   "bytes": 3266484
   },
   "modstats/de/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_de.json!00_SRmugunyApu-FuUh9m0M9w",
+   "entry": "ExportRelicArcane_de.json!00_eHGxbaWXBn9tqmtw1TCZvw",
    "format": "modstats-4/part-1",
-   "file": "parts/modstats/de/ExportRelicArcane.2e197d968c47fde7.json",
-   "sha256": "2e197d968c47fde78e0862e670d980333231de48399996e286bb4fa963a3d043",
-   "bytes": 80682
+   "file": "parts/modstats/de/ExportRelicArcane.c242d3325da5c8d7.json",
+   "sha256": "c242d3325da5c8d77340dc22d059de8dc3a085a0338c81d15d893b57802222ce",
+   "bytes": 89113
   },
   "modstats/de/ExportUpgrades": {
-   "entry": "ExportUpgrades_de.json!00_xHF3iz4bgu9NarROzsQqzw",
+   "entry": "ExportUpgrades_de.json!00_-n7FHqwFbFVcilKKAdWRdg",
    "format": "modstats-4/part-1",
-   "file": "parts/modstats/de/ExportUpgrades.338b8f895693a366.json",
-   "sha256": "338b8f895693a3663e906fdb1affa0688890d7932c264e5011d839ded53ed8d8",
-   "bytes": 368092
+   "file": "parts/modstats/de/ExportUpgrades.0fd4255d6393c59a.json",
+   "sha256": "0fd4255d6393c59af1ef82a5a6f17d5054ca43e8ca014a57db07ce81c10b2038",
+   "bytes": 375100
   },
   "modstats/en/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A",
+   "entry": "ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw",
    "format": "modstats-4/part-1",
-   "file": "parts/modstats/en/ExportRelicArcane.7f762a589e60a50e.json",
-   "sha256": "7f762a589e60a50ede52998c44f0abc575ac7e9c42422ec7a2a485f978be1ee3",
-   "bytes": 69251
+   "file": "parts/modstats/en/ExportRelicArcane.e4b1ea4d0989a67e.json",
+   "sha256": "e4b1ea4d0989a67ef001be00c4974deec3dd66760b2bec112762f5376d7d940d",
+   "bytes": 76148
   },
   "modstats/en/ExportUpgrades": {
-   "entry": "ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA",
+   "entry": "ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA",
    "format": "modstats-4/part-1",
-   "file": "parts/modstats/en/ExportUpgrades.0d33127fb4ba6307.json",
-   "sha256": "0d33127fb4ba6307d0212b2c430ea93344c1727b0b384502f5a6750429118b11",
-   "bytes": 346610
+   "file": "parts/modstats/en/ExportUpgrades.3134bc7edd306214.json",
+   "sha256": "3134bc7edd306214a8ba8d8f8dfe5a30cccf3e55f04557585974b07d7b92caa0",
+   "bytes": 353118
   },
   "names/de/ExportCustoms": {
-   "entry": "ExportCustoms_de.json!00_hA8W0I7vhCrNXLfFAvRRyw",
+   "entry": "ExportCustoms_de.json!00_kEkycn5i7Ki1OGrA2gw6tw",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportCustoms.b185312ed2672dcd.json",
-   "sha256": "b185312ed2672dcd51e2287f77c35d173e8141e78efbff39ef5544ee49893be1",
-   "bytes": 370071
+   "file": "parts/names/de/ExportCustoms.4ed3ee0423251850.json",
+   "sha256": "4ed3ee042325185069514dcc47ab71860ea92a008eadeeb8f51b2e801c490d97",
+   "bytes": 377219
   },
   "names/de/ExportDrones": {
    "entry": "ExportDrones_de.json!00_-Ko-xxuprAbdfUHh1sY97g",
@@ -127,18 +127,18 @@
    "bytes": 408
   },
   "names/de/ExportFlavour": {
-   "entry": "ExportFlavour_de.json!00_1gUS1-WB8FDfiyBNIupguQ",
+   "entry": "ExportFlavour_de.json!00_PTODTM+OeFSlgn6hcbZJMA",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportFlavour.c868428061bb9ca8.json",
-   "sha256": "c868428061bb9ca857d6085a67f05a4687ceb25860e385c5ff3b8fabd4c4c4e4",
-   "bytes": 229897
+   "file": "parts/names/de/ExportFlavour.b0fdc2ca42c18d1c.json",
+   "sha256": "b0fdc2ca42c18d1cad54a4dac4e23def13aae8d33b351f99566e7244e08b4bae",
+   "bytes": 233954
   },
   "names/de/ExportFusionBundles": {
-   "entry": "ExportFusionBundles_de.json!00_WevH2yAoIcNOpVsEu2YFqg",
+   "entry": "ExportFusionBundles_de.json!00_UizTt6Gs0k0-M0QOH-JZqA",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportFusionBundles.3c732c248e009034.json",
-   "sha256": "3c732c248e009034b48e128972574db9066d73d0f3df68de5b168978177182bb",
-   "bytes": 4012
+   "file": "parts/names/de/ExportFusionBundles.649547779ed8eb81.json",
+   "sha256": "649547779ed8eb810843d8e89f2b5e81b0a7b70b9ccaf31fb681e30b2804c79e",
+   "bytes": 4094
   },
   "names/de/ExportGear": {
    "entry": "ExportGear_de.json!00_oYZzPlvIkrnTcfPeL1y89w",
@@ -148,39 +148,39 @@
    "bytes": 14280
   },
   "names/de/ExportKeys": {
-   "entry": "ExportKeys_de.json!00_3xyFp5IaBL3VHLiLcFMZDQ",
+   "entry": "ExportKeys_de.json!00_1Ik5kyuGobKm4Wa++vFmKw",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportKeys.d318a63305886ed8.json",
-   "sha256": "d318a63305886ed855522d4a320d356c92a998330af22e722f15e2d74f2bfe6d",
-   "bytes": 3592
+   "file": "parts/names/de/ExportKeys.68d10461e3c9908f.json",
+   "sha256": "68d10461e3c9908f0b3058abd84cd6c01f4875867ac7c5a6e319cf6addfe5a5d",
+   "bytes": 3656
   },
   "names/de/ExportRecipes": {
-   "entry": "ExportRecipes_de.json!00_oac+LCAtIyqDxZF8Qe1ZZA",
+   "entry": "ExportRecipes_de.json!00_IjkQrzzS88rNZeJpH6sHrQ",
    "format": "names-3/part-1",
    "file": "parts/names/de/ExportRecipes.48ed7314db6b5b4e.json",
    "sha256": "48ed7314db6b5b4ee94b4a23e09ecd801d28e0aeaa4a4d63076daffebd71dc46",
    "bytes": 22
   },
   "names/de/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_de.json!00_SRmugunyApu-FuUh9m0M9w",
+   "entry": "ExportRelicArcane_de.json!00_eHGxbaWXBn9tqmtw1TCZvw",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportRelicArcane.ef9b2033c2afe58d.json",
-   "sha256": "ef9b2033c2afe58d60f6790c6b79f6dc45df84d899fbd8278b669b5c6bac089b",
-   "bytes": 286220
+   "file": "parts/names/de/ExportRelicArcane.4fecc566efef1142.json",
+   "sha256": "4fecc566efef1142a00e9380db28e3262403d371241ce53deea96cdeda5a79a4",
+   "bytes": 300831
   },
   "names/de/ExportResources": {
-   "entry": "ExportResources_de.json!00_QV01IHkkGIQOgNSnbt6F2w",
+   "entry": "ExportResources_de.json!00_BSLu6S4JpA8etup0hUYjJA",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportResources.0ec5114fcb1cc6f9.json",
-   "sha256": "0ec5114fcb1cc6f94c7a0c61cb218738fc10c8574da3f3ececfbbde50ef66bf2",
-   "bytes": 299836
+   "file": "parts/names/de/ExportResources.e4220e58158ff262.json",
+   "sha256": "e4220e58158ff262308c9364085e0cb464ed329da0d910fcaf9f86da4190796c",
+   "bytes": 319813
   },
   "names/de/ExportSentinels": {
-   "entry": "ExportSentinels_de.json!00_oLKeqvNiY1EZxgPscedN3A",
+   "entry": "ExportSentinels_de.json!00_meYYaAyNKU54+X4EEOrL+A",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportSentinels.fd09e171d3c908ff.json",
-   "sha256": "fd09e171d3c908ffecc6625fc1781ee0724cc6901309af3cf33a80e9171022de",
-   "bytes": 2663
+   "file": "parts/names/de/ExportSentinels.681b0cebac78761b.json",
+   "sha256": "681b0cebac78761b6ae68a9788d9c26f33e0d122e2dc649a6e092a0aafd6c2b2",
+   "bytes": 2720
   },
   "names/de/ExportSortieRewards": {
    "entry": "ExportSortieRewards_de.json!00_PCgUOuub-0bk6w-qeciUow",
@@ -190,32 +190,32 @@
    "bytes": 25710
   },
   "names/de/ExportUpgrades": {
-   "entry": "ExportUpgrades_de.json!00_xHF3iz4bgu9NarROzsQqzw",
+   "entry": "ExportUpgrades_de.json!00_-n7FHqwFbFVcilKKAdWRdg",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportUpgrades.22133c9162ebb213.json",
-   "sha256": "22133c9162ebb2133eb53ab4b15eea9dd7a93ac6a338f974fc0e9535f6205f5b",
-   "bytes": 143444
+   "file": "parts/names/de/ExportUpgrades.43f35ca912a6911d.json",
+   "sha256": "43f35ca912a6911d5cee486a0917535831688c9c3a55135309a46f57ad7be492",
+   "bytes": 145733
   },
   "names/de/ExportWarframes": {
-   "entry": "ExportWarframes_de.json!00_Mx279ZuwjsCjJVK-kZGGTQ",
+   "entry": "ExportWarframes_de.json!00_SUG02eudCkzcbPzl-Ng8TA",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportWarframes.a36b5315fdbf791c.json",
-   "sha256": "a36b5315fdbf791c21f0c3388924e9d6d2c2c336753e3342b97f4a6c314db90f",
-   "bytes": 29031
+   "file": "parts/names/de/ExportWarframes.b59afe664d5d405b.json",
+   "sha256": "b59afe664d5d405ba1b594022d6bbc02551e16d14f8ae9e52af757e0fbfe6f52",
+   "bytes": 29419
   },
   "names/de/ExportWeapons": {
-   "entry": "ExportWeapons_de.json!00_IbdH5GDfGK+YfC8waTy+ng",
+   "entry": "ExportWeapons_de.json!00_Y8M23-EYfiw-eqqWJeRb7A",
    "format": "names-3/part-1",
-   "file": "parts/names/de/ExportWeapons.980f2029909fd1e0.json",
-   "sha256": "980f2029909fd1e001be84568ffe99bcf278b51cb1a2d179d1c4a6606f3db1eb",
-   "bytes": 77524
+   "file": "parts/names/de/ExportWeapons.49127f824eb32a10.json",
+   "sha256": "49127f824eb32a10e4800e5c6f6bbaaf3653210a8bd0a6f541dddf1d6b3aaa39",
+   "bytes": 77964
   },
   "names/en/ExportCustoms": {
-   "entry": "ExportCustoms_en.json!00_FtAAUKgb6W6tkcdqlAFUqA",
+   "entry": "ExportCustoms_en.json!00_30mMlqxK5a-VVP9Fw-DQCw",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportCustoms.ff37368ec4f0d73e.json",
-   "sha256": "ff37368ec4f0d73e37f0d84ae93f1204e460602d59cbaf97d7b605ca8477b30d",
-   "bytes": 364140
+   "file": "parts/names/en/ExportCustoms.902f2697ee748789.json",
+   "sha256": "902f2697ee74878996615d6eb9602d4c1db198d28641cce20bd22e46a3bd8c08",
+   "bytes": 371087
   },
   "names/en/ExportDrones": {
    "entry": "ExportDrones_en.json!00_-2N+QHfciQUZhljJlrdz-w",
@@ -225,18 +225,18 @@
    "bytes": 408
   },
   "names/en/ExportFlavour": {
-   "entry": "ExportFlavour_en.json!00_R1M+MXp88DD2H7bICjbcBQ",
+   "entry": "ExportFlavour_en.json!00_I7M7q6Aau+w4EEhborRvpw",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportFlavour.ab5c0a9a334c3447.json",
-   "sha256": "ab5c0a9a334c34478dba9eb3f587a98c55bd472eb49869948e395a9325c2d589",
-   "bytes": 224796
+   "file": "parts/names/en/ExportFlavour.7558b2092e1dbde7.json",
+   "sha256": "7558b2092e1dbde701bb0147b23b1bedbf93c0efc3b86f433978f3468db2aa3c",
+   "bytes": 228749
   },
   "names/en/ExportFusionBundles": {
-   "entry": "ExportFusionBundles_en.json!00_hUiYYnklWYlkgXXWeNhmng",
+   "entry": "ExportFusionBundles_en.json!00_cGM3OiAuvPHi0qGNdGoCnQ",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportFusionBundles.f4114c27781c1324.json",
-   "sha256": "f4114c27781c1324c98a70ac298230ae7883b6d7d0cbcdd36e4f261cb9370b64",
-   "bytes": 4012
+   "file": "parts/names/en/ExportFusionBundles.1b485bd8fb54ee53.json",
+   "sha256": "1b485bd8fb54ee533a486c3b74a3317f46113787160fb8551cafd20ac511e424",
+   "bytes": 4094
   },
   "names/en/ExportGear": {
    "entry": "ExportGear_en.json!00_qpt7NDCXJLc-Km1+pY4-Ow",
@@ -246,39 +246,39 @@
    "bytes": 13861
   },
   "names/en/ExportKeys": {
-   "entry": "ExportKeys_en.json!00_R7ERo2sfH9Q+oEbNG3cztg",
+   "entry": "ExportKeys_en.json!00_Lr1MeN9yTrszwiuX3NvBJA",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportKeys.41358f2311f2fbb4.json",
-   "sha256": "41358f2311f2fbb4f44d2f44ae155353156f7a32ffd1ea97785dd7f20fd5ee1f",
-   "bytes": 3552
+   "file": "parts/names/en/ExportKeys.afbf716c1a897d81.json",
+   "sha256": "afbf716c1a897d8123921acbf69135292617e11543e27bc8428d258fd488e8a4",
+   "bytes": 3616
   },
   "names/en/ExportRecipes": {
-   "entry": "ExportRecipes_en.json!00_oac+LCAtIyqDxZF8Qe1ZZA",
+   "entry": "ExportRecipes_en.json!00_IjkQrzzS88rNZeJpH6sHrQ",
    "format": "names-3/part-1",
    "file": "parts/names/en/ExportRecipes.48ed7314db6b5b4e.json",
    "sha256": "48ed7314db6b5b4ee94b4a23e09ecd801d28e0aeaa4a4d63076daffebd71dc46",
    "bytes": 22
   },
   "names/en/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_en.json!00_BPSU5+RTY0mdOW9AmkGU5A",
+   "entry": "ExportRelicArcane_en.json!00_UMYieebNK6lxvGmDgZTkHw",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportRelicArcane.4f7e82e3eafbbbdb.json",
-   "sha256": "4f7e82e3eafbbbdb42a1f3abadee13d3569b692d4c3faeba26ca159ad3f944db",
-   "bytes": 279193
+   "file": "parts/names/en/ExportRelicArcane.62d1c3f574d1361c.json",
+   "sha256": "62d1c3f574d1361cf29d9529972932f0a60a56215f694176737958b1fe203163",
+   "bytes": 293426
   },
   "names/en/ExportResources": {
-   "entry": "ExportResources_en.json!00_AIngbzxhVpxhDwXhkSq6bA",
+   "entry": "ExportResources_en.json!00_PLmxXG9rb93wqadSCPP-RA",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportResources.082c84ad6104e207.json",
-   "sha256": "082c84ad6104e2072c414550274e33a39f041386e2ae7fe7bdb3f7fb430e5b4b",
-   "bytes": 293424
+   "file": "parts/names/en/ExportResources.dcff3ff5990aa387.json",
+   "sha256": "dcff3ff5990aa387173740647679b5e56724a48dee87b39869ced7ad444852a7",
+   "bytes": 312293
   },
   "names/en/ExportSentinels": {
-   "entry": "ExportSentinels_en.json!00_8iGr2T9MTskXt5zeKEVNmQ",
+   "entry": "ExportSentinels_en.json!00_lX0FdkN24SxKllXH9ZY1mw",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportSentinels.5a8bf9a1ee4396bf.json",
-   "sha256": "5a8bf9a1ee4396bfb1ddd6cf16bf3affeefc6a0bde5a531d15ccc961a5390f99",
-   "bytes": 2663
+   "file": "parts/names/en/ExportSentinels.a5e6c0edc14290b2.json",
+   "sha256": "a5e6c0edc14290b2f882e8cc53a9391d25cc5afa13e9ab5cd2d4ca9f7c8e191e",
+   "bytes": 2720
   },
   "names/en/ExportSortieRewards": {
    "entry": "ExportSortieRewards_en.json!00_Bt+LyatkTjWOKpnU6GPeng",
@@ -288,25 +288,25 @@
    "bytes": 25474
   },
   "names/en/ExportUpgrades": {
-   "entry": "ExportUpgrades_en.json!00_iIR9VcbRzLg4-0-6Yn7IrA",
+   "entry": "ExportUpgrades_en.json!00_6aJp1mO1c6dpEaeJe4EprA",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportUpgrades.820992851db5e43a.json",
-   "sha256": "820992851db5e43a316fcb0a98a08f43c54011cafd69aa1257f3a16f21ac45b3",
-   "bytes": 139318
+   "file": "parts/names/en/ExportUpgrades.eefd6465412132d8.json",
+   "sha256": "eefd6465412132d809ee8d5ede47ab7715582a1675050ed2c53de4ec3b0a4a28",
+   "bytes": 141522
   },
   "names/en/ExportWarframes": {
-   "entry": "ExportWarframes_en.json!00_AIDVHigS64IrZQVY2GdWfg",
+   "entry": "ExportWarframes_en.json!00_-o+iVPTB1PNWoj1nuo00qw",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportWarframes.4a1ed882fd89e96c.json",
-   "sha256": "4a1ed882fd89e96cc6e86cb054ac432ff4e16123c75bb164aa8cdc5ee6e444b2",
-   "bytes": 28534
+   "file": "parts/names/en/ExportWarframes.0135b1604acd92ab.json",
+   "sha256": "0135b1604acd92ab3a435f407c25d58017026b2960ae5ea834aa88e1a0339d99",
+   "bytes": 28926
   },
   "names/en/ExportWeapons": {
-   "entry": "ExportWeapons_en.json!00_Lp7tYn3OPr4R3amRyHcSaA",
+   "entry": "ExportWeapons_en.json!00_m--JDprMmNiS9CcH+ppE4Q",
    "format": "names-3/part-1",
-   "file": "parts/names/en/ExportWeapons.7febe7ecab869a52.json",
-   "sha256": "7febe7ecab869a5291e808d72cb6bd578352d692adc603baf522dc3edee47647",
-   "bytes": 77242
+   "file": "parts/names/en/ExportWeapons.a816da9c52567950.json",
+   "sha256": "a816da9c52567950c88f0dbe0c5d33143717e5c21295ca406a34b78079b2f42a",
+   "bytes": 77682
   },
   "nightwave": {
    "entry": "ExportSortieRewards_en.json!00_Bt+LyatkTjWOKpnU6GPeng",
@@ -316,25 +316,25 @@
    "bytes": 17169
   },
   "palettes": {
-   "entry": "ExportFlavour_en.json!00_R1M+MXp88DD2H7bICjbcBQ",
+   "entry": "ExportFlavour_en.json!00_I7M7q6Aau+w4EEhborRvpw",
    "format": "palettes-1",
    "file": "parts/palettes.7a39525e4349d09e.json",
    "sha256": "7a39525e4349d09ef356694a16aa0b89d2d035264c1cf867b725a1d4c11c0f4f",
    "bytes": 64846
   },
   "regions/de": {
-   "entry": "ExportRegions_de.json!00_oYeFRU8iNOrY7-OuQy1h3w",
+   "entry": "ExportRegions_de.json!00_Viy+kf58XDPaqu3HVHMZsA",
    "format": "regions-1",
-   "file": "parts/regions/de.1be9361498d975cb.json",
-   "sha256": "1be9361498d975cb06c51bb1068e128de79c29e31e649a72883e990d78176308",
-   "bytes": 13584
+   "file": "parts/regions/de.ac2d70d743390b92.json",
+   "sha256": "ac2d70d743390b928d18d52e6933a26cf243e9f4bab769f1d9af19e2132b0a31",
+   "bytes": 14261
   },
   "regions/en": {
-   "entry": "ExportRegions_en.json!00_457BHCafc9wNaxtGHmvoOw",
+   "entry": "ExportRegions_en.json!00_nFqEEIDx4EqZHTRxjYhDfA",
    "format": "regions-1",
-   "file": "parts/regions/en.9de927fd79f20055.json",
-   "sha256": "9de927fd79f20055f1fcd55cfe30c3a1bfda2a355a035dc6acc9f6f6fe1caf05",
-   "bytes": 13585
+   "file": "parts/regions/en.3e215f8d98a14ca0.json",
+   "sha256": "3e215f8d98a14ca0b81f0e0aa54bb3c3c47c123512bd4dc347dc2462850e8425",
+   "bytes": 14261
   }
  }
 }
