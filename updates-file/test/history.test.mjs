@@ -2,7 +2,7 @@
 // #349: Ort eines Pfads aus dem Verlauf der Spieldaten. Erfundene Stände nach dem Muster von WFCD und public-export-plus.
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { BURST, compareVersions, dateSnapshots, place, plusVersion, slotOfVersion, slotsOf, SourceHistory, versionParts, withWiki } from '../lib/history.mjs';
+import { BURST, compareVersions, dateSnapshots, place, plusVersion, slotOfVersion, slotsOf, SourceHistory, upperBound, versionParts, wikiSlot, withWiki } from '../lib/history.mjs';
 
 const majors = [
   { n: 45, date: '2026-12-09', parts: [] },
@@ -100,6 +100,11 @@ describe('Verlauf einer Quelle (#349)', () => {
     assert.deepEqual(bursts, [{ step: 3, category: 'cosmetic', count: BURST.min + 1 }]);
     assert.deepEqual(intervals.get('/Lotus/C0'), { lo: -1, hi: index('43.5') });
     assert.deepEqual(intervals.get('/Lotus/D0'), { lo: index('44'), hi: index('44') });
+    // Ohne Schub-Test (public-export-plus): der Schub zählt wie jeder Stand.
+    const plus = new SourceHistory('plus', { bursts: false });
+    for (const step of source.steps) plus.add({ lo: step.lo, hi: step.hi }, snapshot({ 'Skins.json': source.steps.slice(0, source.steps.indexOf(step) + 1).flatMap((entry) => entry.fresh.map((fresh) => fresh.path)) }));
+    assert.deepEqual(plus.evidence(() => 'cosmetic').bursts, []);
+    assert.deepEqual(plus.evidence(() => 'cosmetic').intervals.get('/Lotus/C0'), { lo: index('43.5'), hi: index('43.5') });
   });
 });
 
@@ -128,16 +133,40 @@ describe('Ort aus allen Quellen (#349)', () => {
     assert.deepEqual(place([], slots, older), { undated: 'unseen' });
   });
 
-  it('Wiki-Werte vor dem Verlauf gehen vor, sonst bleibt der Verlauf', () => {
+  it('Wiki-Werte als Slot: Version von WFCD oder Tag von plus', () => {
+    const all = slotsOf([...majors, { n: 0, date: '2012-10-25', parts: [] }, { n: 7, date: '2013-03-18', parts: [] }]);
+    assert.equal(wikiSlot({ parent: '0.0' }, all), '0');
+    assert.equal(wikiSlot({ parent: '43.4' }, all), '43');
+    assert.equal(wikiSlot({ parent: '43.10' }, all), '43.5');
+    assert.equal(wikiSlot({ parent: '43.8' }, all), '43.5');
+    assert.equal(wikiSlot({ parent: '46.0' }, all), undefined);
+    assert.equal(wikiSlot({ parent: 'TBA' }, all), undefined);
+    assert.equal(wikiSlot({ day: '2012-10-25' }, all), '0');
+    assert.equal(wikiSlot({ day: '2026-08-20' }, all), '43.5');
+    assert.equal(wikiSlot({ day: '2001-01-01' }, all), undefined);
+    assert.equal(upperBound([{ lo: -1, hi: 5 }, { lo: 2, hi: 3 }]), 3);
+    assert.equal(upperBound([]), undefined);
+  });
+
+  it('Wiki-Werte: vor dem Verlauf immer, danach wenn sie nicht nach der Obergrenze liegen', () => {
     const known = new Set([0, 7, 22, 23, 43, 44, 45]);
-    const options = { firstHistory: 23, known };
-    assert.deepEqual(withWiki({ older: true }, 7, options), { placement: { slot: '7' }, moved: false });
-    assert.deepEqual(withWiki({ older: true }, undefined, options), { placement: { undated: 'older' }, moved: false });
-    assert.deepEqual(withWiki({ older: true }, 44, options), { placement: { undated: 'conflict' }, moved: false });
-    assert.deepEqual(withWiki({ slot: '43.5' }, 7, options), { placement: { slot: '7' }, moved: true });
-    assert.deepEqual(withWiki({ slot: '43.5' }, 43, options), { placement: { slot: '43.5' }, moved: false });
-    assert.deepEqual(withWiki({ undated: 'coverage' }, 0, options), { placement: { slot: '0' }, moved: false });
-    assert.deepEqual(withWiki({ undated: 'coverage' }, 44, options), { placement: { undated: 'coverage' }, moved: false });
-    assert.deepEqual(withWiki({ undated: 'coverage' }, 3, options), { placement: { undated: 'coverage' }, moved: false });
+    const options = { firstHistory: 23, known, slots };
+    // Vor dem Verlauf.
+    assert.deepEqual(withWiki({ older: true }, '7', options), { placement: { slot: '7' } });
+    assert.deepEqual(withWiki({ older: true }, undefined, options), { placement: { undated: 'older' } });
+    assert.deepEqual(withWiki({ older: true }, '44', { ...options, hi: index('22') }), { placement: { undated: 'conflict' } });
+    assert.deepEqual(withWiki({ slot: '43.5' }, '7', { ...options, hi: index('43.5') }), { placement: { slot: '7' }, by: 'before' });
+    assert.deepEqual(withWiki({ undated: 'coverage' }, '0', { ...options, hi: index('43') }), { placement: { slot: '0' } });
+    assert.deepEqual(withWiki({ undated: 'coverage' }, '3', { ...options, hi: index('43') }), { placement: { undated: 'coverage' } });
+    // Danach: früher als der Verlauf (WFCD hinkte nach) oder das Teil-Update genauer.
+    assert.deepEqual(withWiki({ slot: '44' }, '43.5', { ...options, hi: index('44') }), { placement: { slot: '43.5' }, by: 'earlier' });
+    assert.deepEqual(withWiki({ slot: '44' }, '44.1', { ...options, hi: index('44.1') }), { placement: { slot: '44.1' }, by: 'part' });
+    assert.deepEqual(withWiki({ slot: '43.5' }, '43.5', { ...options, hi: index('43.5') }), { placement: { slot: '43.5' } });
+    // Später als der Verlauf: Eine Quelle hatte den Pfad schon vorher.
+    assert.deepEqual(withWiki({ slot: '43' }, '44', { ...options, hi: index('43') }), { placement: { slot: '43' } });
+    // Ohne Datum: das Wiki, wenn es bis zur Obergrenze passt.
+    assert.deepEqual(withWiki({ undated: 'coverage' }, '43', { ...options, hi: index('44') }), { placement: { slot: '43' }, by: 'undated' });
+    assert.deepEqual(withWiki({ undated: 'coverage' }, '45', { ...options, hi: index('44') }), { placement: { undated: 'coverage' } });
+    assert.deepEqual(withWiki({ undated: 'unseen' }, '45', options), { placement: { undated: 'unseen' } });
   });
 });

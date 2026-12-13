@@ -154,6 +154,8 @@ describe('Lauf der Timeline (#349)', () => {
     assert.deepEqual(recent['45'].items, ['Powersuits/Tau/Tau', 'Upgrades/Mods/New/Mod45', 'Upgrades/Mods/New/PlusOnly']);
     assert.deepEqual(recent['44'], { items: ['Upgrades/Mods/New/Mod44'], parts: { '44.1': ['Upgrades/Mods/New/Mod44_1'] } });
     assert.deepEqual(archive['30'].items, ['Upgrades/Mods/New/Mod30']);
+    // WFCD hatte Mod41 erst vor 42, das Wiki sagt 40: früher als der Verlauf, das Wiki gilt.
+    assert.deepEqual(archive['40'].items, ['Upgrades/Mods/New/Mod40', 'Upgrades/Mods/New/Mod41']);
     assert.deepEqual(archive['7'].items, ['Upgrades/Mods/Old/OldMod']);
     assert.deepEqual(archive['0'].items, ['Powersuits/Excalibur/Excalibur', 'Upgrades/Mods/Old/NoWiki']);
 
@@ -162,7 +164,8 @@ describe('Lauf der Timeline (#349)', () => {
     assert.deepEqual(undated[NEVER_SEEN], { why: 'unseen', name: 'NeverSeen' });
     assert.deepEqual(undated[filler[0] ?? ''], { why: 'older', name: 'Skin 0' });
     assert.equal(json(store, FILES.artSources).images[IMAGE(45)], tau.art.card.slice(7, 15));
-    assert.ok(log.includes('History and wiki agree on the update for 1 of 2 paths (50.0 %)'));
+    assert.ok(log.includes('History and wiki agree on the major update for 1 of 2 paths (50.0 %)'));
+    assert.ok(log.some((line) => line.startsWith('Placed: ') && line.includes('wiki earlier than the history 1')));
     assert.ok(log.includes('Wiki values: 4 from WFCD, 1 more from public-export-plus'));
     assert.equal(outputLines(result), `asOf=2026-12-13T06:12:00Z\nupdates=46\npaths=22\nundated=${filler.length + 1}\nmode=backfill\n`);
   });

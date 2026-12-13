@@ -20,7 +20,8 @@
 //     der Verlauf der Spieldaten aus WFCD `warframe-items` (Git ab 2018, `WFCD_DIR`, Dateien über raw.githubusercontent.com)
 //     und public-export-plus (Git ab Juni 2024, `PLUS_DIR`), Regeln in `lib/history.mjs`. Rund 1 GB, nur in der Action.
 // `UPDATES_WIKI=on` (Daves Entscheidung, auch im Release): Items vor Juni 2018 bekommen ihr Update aus den Wiki-Werten von WFCD
-// (`introduced`) oder plus (`introducedAt`), dazu „Vanilla“; `off`: alles davor in einem Topf „Update 22 und älter“.
+// (`introduced`) oder plus (`introducedAt`), dazu „Vanilla“; spätere Items, wo der Wert dem Verlauf nicht widerspricht
+// (`withWiki` in `lib/history.mjs`). `off`: alles vor Juni 2018 in einem Topf „Update 22 und älter“, nur der Verlauf.
 // Hosts: www.warframe.com (Liste), www-static.warframe.com (Bilder), github.com und raw.githubusercontent.com (Verlauf).
 // Keine Abhängigkeiten ausser Node (ab 22), git und `cwebp` (im Workflow `apt-get install webp`).
 // Doku: docs/pakete/349-timeline.md und docs/research/349-updates.md im App-Repo.
@@ -36,8 +37,8 @@ import { readManifest } from '../public-export-file/lib/public-export.mjs';
 import { artOf, hash8, imageSize, MAX_IMAGE_BYTES, planArt, QUALITY, readArtSources, staleArt, targetWidth, WIDTHS } from './lib/art.mjs';
 import { catalogOf, isPlaceholder, MINIMUM_PATHS, PARTS } from './lib/catalog.mjs';
 import { artSourcesText, byCode, groupAssignment, isoTime, itemFiles, notesText, readItems, readUndated, stableText, undatedText, updatesText } from './lib/files.mjs';
-import { dateSnapshots, place, plusVersion, slotOfVersion, slotsOf, SourceHistory, withWiki } from './lib/history.mjs';
-import { isAllowedImage, majorsOf, mergeEntries, outputMajors, parsePage, PATCH_NOTES_URL, readManual, readNotes, wikiMajor, wikiUpdates } from './lib/notes.mjs';
+import { dateSnapshots, place, plusVersion, slotOfVersion, slotsOf, SourceHistory, upperBound, wikiSlot, withWiki } from './lib/history.mjs';
+import { isAllowedImage, majorsOf, mergeEntries, outputMajors, parsePage, PATCH_NOTES_URL, readManual, readNotes, wikiUpdates } from './lib/notes.mjs';
 
 const USER_AGENT = 'TennoDock-data/1 (+https://github.com/nxtdxve/TennoDock-data; daily update timeline)';
 export const FILES = { updates: 'v1/updates.json', recent: 'v1/recent.json', archive: 'v1/archive.json', undated: 'v1/undated.json', notes: 'v1/notes.json', artSources: 'v1/art/sources.json', art: 'v1/art' };
@@ -146,7 +147,7 @@ async function backfill(deps, catalog, majors, slots, previous) {
     const end = /** @type {{ end: number }} */ (points[index]).end;
     wfcdHistory.add({ lo: end, hi: end }, files);
   });
-  const plusHistory = new SourceHistory('plus');
+  const plusHistory = new SourceHistory('plus', { bursts: false });
   let plusCommits = 0;
   let plusSkipped = 0;
   const plus = await deps.loadPlus(keep, (subject, files) => {
@@ -182,28 +183,30 @@ async function backfill(deps, catalog, majors, slots, previous) {
     for (const burst of bursts) log(`::notice::${source.name} ${label(burst.step)}: ${burst.count} new ${burst.category} paths look like the source started to cover them; counted as "at the latest here"`);
   }
 
-  // Wiki-Werte: zuerst WFCD `introduced`, sonst plus `introducedAt` (Datum → grosses Update, auch Vanilla aus den Wiki-Werten).
+  // Wiki-Werte: zuerst WFCD `introduced` (`parent`), sonst plus `introducedAt` (Tag), je als Slot; auch Updates, die nur die
+  // Wiki-Werte kennen (Vanilla).
   const fromWiki = deps.wiki ? wikiUpdates(wfcd.introduced.values()) : {};
   const known = new Set([...majors.map((major) => major.n), ...Object.keys(fromWiki).map(Number)]);
-  /** @type {Map<string, number>} */
+  const wikiOnly = Object.entries(fromWiki)
+    .filter(([n]) => !majors.some((major) => major.n === Number(n)))
+    .map(([n, entry]) => ({ n: Number(n), date: entry.date, parts: [] }));
+  const allSlots = slotsOf([...majors, ...wikiOnly]);
+  /** @type {Map<string, string>} */
   const wiki = new Map();
   if (deps.wiki) {
     for (const [path, value] of wfcd.introduced) {
-      const n = wikiMajor(value.parent);
-      if (n !== undefined) wiki.set(path, n);
+      const key = wikiSlot({ parent: value.parent }, allSlots);
+      if (key !== undefined) wiki.set(path, key);
     }
-    const byDate = [...majors.map((major) => ({ n: major.n, date: major.date })), ...Object.entries(fromWiki).filter(([n]) => !majors.some((major) => major.n === Number(n))).map(([n, entry]) => ({ n: Number(n), date: entry.date }))].sort((a, b) => byCode(a.date, b.date));
     let fallback = 0;
     for (const [path, seconds] of plus.introducedAt) {
       if (wiki.has(path)) continue;
-      const day = new Date(seconds * 1000).toISOString().slice(0, 10);
-      const major = byDate.findLast((entry) => entry.date <= day);
-      if (major) {
-        wiki.set(path, major.n);
-        fallback++;
-      }
+      const key = wikiSlot({ day: new Date(seconds * 1000).toISOString().slice(0, 10) }, allSlots);
+      if (key === undefined) continue;
+      wiki.set(path, key);
+      fallback++;
     }
-    log(`Wiki values: ${wfcd.introduced.size} from WFCD, ${fallback} more from public-export-plus`);
+    log(`Wiki values: ${wiki.size - fallback} from WFCD, ${fallback} more from public-export-plus`);
   }
 
   /** @type {Map<string, string>} */
@@ -213,23 +216,26 @@ async function backfill(deps, catalog, majors, slots, previous) {
   /** @type {Record<string, number>} */
   const stats = {};
   const count = (/** @type {string} */ key) => (stats[key] = (stats[key] ?? 0) + 1);
+  const majorOf = (/** @type {string} */ key) => Number(key.split('.')[0]);
   let agree = 0;
   let disagree = 0;
   for (const [path, entry] of catalog) {
-    let placement = place(evidence.get(path) ?? [], slots, olderSlot);
-    const wikiN = wiki.get(path);
-    if ('slot' in placement && wikiN !== undefined && Number(placement.slot.split('.')[0]) >= firstHistory) {
-      if (Number(placement.slot.split('.')[0]) === wikiN) agree++;
+    const intervals = evidence.get(path) ?? [];
+    let placement = place(intervals, slots, olderSlot);
+    const wikiKey = wiki.get(path);
+    if ('slot' in placement && wikiKey !== undefined && majorOf(placement.slot) >= firstHistory) {
+      if (majorOf(placement.slot) === majorOf(wikiKey)) agree++;
       else disagree++;
     }
     if (deps.wiki) {
-      const result = withWiki(placement, wikiN, { firstHistory, known });
-      if (result.moved) count('wiki moved before the history');
+      const hi = upperBound(intervals);
+      const result = withWiki(placement, wikiKey, { firstHistory, known, slots, ...(hi === undefined ? {} : { hi }) });
+      if (result.by) count(`wiki ${{ before: 'before the history', earlier: 'earlier than the history', part: 'names the part', undated: 'for a path without a date' }[result.by]}`);
       placement = result.placement;
     }
     if ('slot' in placement) {
       assignment.set(path, placement.slot);
-      count(Number(placement.slot.split('.')[0]) < firstHistory ? 'wiki' : 'history');
+      count(majorOf(placement.slot) < firstHistory ? 'placed before the history' : 'placed in the history');
     } else if ('older' in placement) {
       assignment.set(path, String(firstHistory - 1));
       count('older');
@@ -242,7 +248,7 @@ async function backfill(deps, catalog, majors, slots, previous) {
     }
   }
   log(`Placed: ${Object.entries(stats).map(([key, value]) => `${key} ${value}`).join(', ')}`);
-  if (agree + disagree > 0) log(`History and wiki agree on the update for ${agree} of ${agree + disagree} paths (${((100 * agree) / (agree + disagree)).toFixed(1)} %)`);
+  if (agree + disagree > 0) log(`History and wiki agree on the major update for ${agree} of ${agree + disagree} paths (${((100 * agree) / (agree + disagree)).toFixed(1)} %)`);
   return { assignment, undated, wikiUpdates: fromWiki };
 }
 

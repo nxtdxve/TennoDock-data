@@ -7,6 +7,8 @@
 //   - public-export-plus (Git, ab 01.06.2024): Commits, deren Meldung die Spielversion nennt („43.5.4“, „44.0.0-44.1.4.1“).
 // Jede Quelle liefert pro Pfad ein Intervall von Slots (`lo` bis `hi`; `lo = -1`: nur „spätestens hier“). Die Intervalle aller
 // Quellen werden geschnitten; widersprechen sie sich, gilt die Quelle, die den Pfad am frühesten hatte.
+// Wiki-Werte (nur `UPDATES_WIKI=on`) gelten vor dem Verlauf und überall dort, wo sie dem Verlauf nicht widersprechen: Ein Pfad
+// steht in einer Quelle nie vor seinem Update, aber oft später (WFCD hinkte nach); ein Wiki-Wert bis zur Obergrenze gilt.
 // Fallen (Recherche 1.6): Dateien wechseln (darum immer die Vereinigung aller Dateien einer Quelle), Platzhalter `[Ph]` (zählen
 // erst mit richtigem Namen; das macht der Leser), Pfade verschwinden und kommen wieder (das erste Auftauchen bleibt), und eine
 // Quelle beginnt eine Art erst später zu führen (neue Datei oder ein Schub weit über dem Üblichen): Solche Pfade bekommen
@@ -109,9 +111,13 @@ export function dateSnapshots(slots, start, today) {
  * `evidence` gibt danach pro Pfad sein Intervall.
  */
 export class SourceHistory {
-  /** @param {string} name */
-  constructor(name) {
+  /**
+   * @param {string} name @param {{ bursts?: boolean }} [options] `bursts: false`: kein Schub-Test (public-export-plus folgt DEs
+   *   Export; ein grosses Update bringt dort viel Neues, keine neu geführte Art).
+   */
+  constructor(name, options = {}) {
     this.name = name;
+    this.burstTest = options.bursts ?? true;
     /** @type {Set<string>} */
     this.seen = new Set();
     /** @type {Set<string>} */
@@ -161,7 +167,7 @@ export class SourceHistory {
     /** @type {{ step: number, category: string, count: number }[]} */
     const bursts = [];
     counts.forEach((entry, step) => {
-      for (const [category, count] of Object.entries(entry)) if (count > BURST.min && count > BURST.factor * (medians.get(category) ?? 0)) bursts.push({ step, category, count });
+      if (this.burstTest) for (const [category, count] of Object.entries(entry)) if (count > BURST.min && count > BURST.factor * (medians.get(category) ?? 0)) bursts.push({ step, category, count });
     });
     const burstSet = new Set(bursts.map((burst) => `${burst.step}\u0000${burst.category}`));
     /** @type {Map<string, Interval>} */
@@ -174,6 +180,15 @@ export class SourceHistory {
     });
     return { intervals, bursts, counts };
   }
+}
+
+/**
+ * Obergrenze aller Intervalle eines Pfads: das kleinste `hi`, bei einem Widerspruch das der Quelle mit dem frühesten Stand.
+ * @param {readonly Interval[]} intervals @returns {number | undefined}
+ */
+export function upperBound(intervals) {
+  if (intervals.length === 0) return undefined;
+  return Math.min(...intervals.map((entry) => entry.hi));
 }
 
 /**
@@ -202,14 +217,41 @@ export function place(intervals, slots, olderSlot) {
 }
 
 /**
- * Wiki-Werte (nur `UPDATES_WIKI=on`) für Items vor dem Verlauf: Sagt das Wiki „vor Update `firstHistory`“, gilt das Wiki,
- * auch gegen einen späteren Ort aus dem Verlauf (die Quelle führte das Item dann erst später; Recherche 1.6). Sonst bleibt der
- * Verlauf. „Vor dem Verlauf“ ohne Wiki-Wert, oder mit einem Wiki-Wert danach, bleibt ohne Datum.
- * @param {Placement} placement @param {number | undefined} wiki @param {{ firstHistory: number, known: ReadonlySet<number> }} options
- * @returns {{ placement: Placement, moved: boolean }}
+ * Slot-Schlüssel eines Wiki-Werts: `parent` von WFCD („23.10“ → „23“, „24.8“ → „24.4“, falls 24.4 ein Teil-Update mit Namen
+ * ist) oder ein Tag (`introducedAt` von public-export-plus: der letzte Slot, der an diesem Tag schon da war).
+ * @param {{ parent: string } | { day: string }} value @param {readonly Slot[]} slots @returns {string | undefined}
+ */
+export function wikiSlot(value, slots) {
+  if ('parent' in value) {
+    const index = slotOfVersion(value.parent, slots);
+    return index === undefined ? undefined : /** @type {Slot} */ (slots[index]).key;
+  }
+  return slots.findLast((slot) => slot.date <= value.day)?.key;
+}
+
+/**
+ * Wiki-Werte (nur `UPDATES_WIKI=on`). Vor dem Verlauf (`n < firstHistory`) gilt das Wiki, auch gegen einen späteren Ort aus
+ * dem Verlauf (die Quelle führte das Item dann erst später; Recherche 1.6). Danach gilt es, wenn es nicht nach der Obergrenze
+ * des Verlaufs liegt (`hi`): früher als der Verlauf (WFCD hinkte nach), oder für einen Pfad ohne Datum. Liegt es danach, hatte
+ * eine Quelle den Pfad schon vorher, und der Verlauf bleibt. „Vor dem Verlauf“ ohne Wiki-Wert, oder mit einem Wiki-Wert danach,
+ * bleibt ohne Datum.
+ * @param {Placement} placement @param {string | undefined} wiki Slot-Schlüssel („7“, „23“, „24.4“)
+ * @param {{ firstHistory: number, known: ReadonlySet<number>, slots: readonly Slot[], hi?: number }} options
+ * @returns {{ placement: Placement, by?: 'before' | 'earlier' | 'part' | 'undated' }} `by`: wie das Wiki den Ort geändert hat.
  */
 export function withWiki(placement, wiki, options) {
-  if (wiki !== undefined && wiki < options.firstHistory && options.known.has(wiki)) return { placement: { slot: String(wiki) }, moved: 'slot' in placement };
-  if ('older' in placement) return { placement: { undated: wiki === undefined ? 'older' : 'conflict' }, moved: false };
-  return { placement, moved: false };
+  const n = wiki === undefined ? undefined : Number(wiki.split('.')[0]);
+  if (wiki !== undefined && n !== undefined && n < options.firstHistory) {
+    if (!options.known.has(n)) return { placement: 'older' in placement ? { undated: 'older' } : placement };
+    return { placement: { slot: String(n) }, ...('slot' in placement ? { by: /** @type {const} */ ('before') } : {}) };
+  }
+  if ('older' in placement) return { placement: { undated: wiki === undefined ? 'older' : 'conflict' } };
+  if (wiki === undefined || options.hi === undefined) return { placement };
+  const index = options.slots.findIndex((slot) => slot.key === wiki);
+  if (index < 0 || index > options.hi) return { placement };
+  if (!('slot' in placement)) return { placement: { slot: wiki }, by: 'undated' };
+  if (placement.slot === wiki) return { placement };
+  // Früher als der Verlauf; oder im selben Update, wo der Verlauf das Teil-Update offen liess.
+  const placed = options.slots.findIndex((slot) => slot.key === placement.slot);
+  return { placement: { slot: wiki }, by: index < placed ? 'earlier' : 'part' };
 }

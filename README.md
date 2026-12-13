@@ -1056,8 +1056,9 @@ with the image and the lead items of each update and marks what a player still m
   for the backfill the Git history of [WFCD warframe-items](https://github.com/WFCD/warframe-items) (MIT, from June 2018)
   and of [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus) (MIT, from June 2024).
   With `UPDATES_WIKI: 'on'` (the default) items from before June 2018 get their update from the values WFCD takes from
-  the WARFRAME Wiki (`introduced`) or from `introducedAt` of public-export-plus, and the list starts with "Vanilla";
-  with `'off'` they share one entry "Update 22 and older".
+  the WARFRAME Wiki (`introduced`) or from `introducedAt` of public-export-plus, and the list starts with "Vanilla". Later
+  items take the wiki value too where it does not contradict the history (a source lists an item after its update, never
+  before). With `'off'` items from before June 2018 share one entry "Update 22 and older".
 - **Updated:** once a day (04:49 UTC): page 1 of the patch notes, new images, and items that are new in the public
   export go to the newest update (or its newest named partial update). A commit only when something changes. The whole
   timeline is rebuilt by hand (*Actions › Updates › Run workflow* with *backfill*) or on the first run.
