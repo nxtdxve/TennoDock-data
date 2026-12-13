@@ -1,7 +1,7 @@
 {
  "format": "tennodock-updates",
  "v": 1,
- "asOf": "2026-12-13T13:44:33Z",
+ "asOf": "2026-12-13T13:55:01Z",
  "updates": [
   {
    "n": 45,
@@ -157,7 +157,7 @@
    },
    "lead": [
     "Powersuits/Frumentarius/Frumentarius",
-    "Powersuits/Frumentarius/ExaltedSniper",
+    "Powersuits/Brawler/AtlasPunchWeapon",
     "Powersuits/Temple/Temple"
    ],
    "parts": [
@@ -222,7 +222,7 @@
    },
    "lead": [
     "Powersuits/ConcreteFrame/ConcreteFrame",
-    "Weapons/Tenno/Archwing/Primary/TnConcreteArchgun/TnConcreteArchgunWeapon",
+    "Powersuits/Pagemaster/ExaltedBook",
     "Powersuits/Pagemaster/Pagemaster"
    ],
    "parts": [
@@ -286,8 +286,8 @@
     "hero": "art/32-d1d061ff-1280.webp"
    },
    "lead": [
-    "Powersuits/Hoplite/Hoplite",
-    "Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
+    "Powersuits/Geode/Geode",
+    "Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
     "Types/Sentinels/SentinelPowersuits/PrimeShadePowerSuit"
    ],
    "parts": [
@@ -317,7 +317,7 @@
     "hero": "art/31-9187c38f-1280.webp"
    },
    "lead": [
-    "Powersuits/Sentient/Sentient",
+    "Powersuits/Gyre/Gyre",
     "Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
     "Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit"
    ],
@@ -367,7 +367,7 @@
    },
    "lead": [
     "Powersuits/Alchemist/Alchemist",
-    "Types/Enemies/Orokin/Entrati/EntratiTech/NechroTech/ExaltedArtilleryWeapon",
+    "Types/Enemies/Orokin/Entrati/EntratiTech/NechroTech/AbilitySword/NechroTechSwordWeapon",
     "Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit"
    ],
    "syndicates": [
@@ -387,7 +387,7 @@
    },
    "lead": [
     "Powersuits/Odalisk/Odalisk",
-    "Powersuits/Berserker/BerserkerMelee",
+    "Types/Friendly/Pets/MoaPets/MoaPetComponents/SwarmerWeapon",
     "Powersuits/Sandman/InarosPrime"
    ],
    "parts": [
@@ -465,7 +465,7 @@
    },
    "lead": [
     "Powersuits/Garuda/Garuda",
-    "Types/Friendly/Pets/MoaPets/MoaPetComponents/CryoxionWeapon",
+    "Powersuits/Garuda/GarudaClaws",
     "Types/Sentinels/SentinelPowersuits/RadarPowerSuit"
    ],
    "parts": [
@@ -493,7 +493,7 @@
    },
    "lead": [
     "Powersuits/Excalibur/ExcaliburUmbra",
-    "Weapons/Grineer/Pistols/GrineerBulbousSMG/Prisma/PrismaTwinGremlinsWeapon",
+    "Powersuits/Berserker/BerserkerMelee",
     "Powersuits/Revenant/Revenant"
    ],
    "items": "archive"
