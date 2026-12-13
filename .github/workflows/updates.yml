@@ -21,8 +21,7 @@ on:
   # Eine Änderung an Skript oder Datei von Hand gilt sofort. Commits des Workflows selbst (GITHUB_TOKEN) lösen keinen
   # neuen Lauf aus.
   push:
-    # Vorübergehend (#349): Lauf auf dem Paket-Branch; fällt vor dem Merge weg.
-    branches: [main, paket/349-timeline]
+    branches: [main]
     paths:
       - 'updates-file/**'
       - '.github/workflows/updates.yml'
@@ -48,7 +47,7 @@ jobs:
         with:
           # Immer der neueste Stand von main (wie public-export.yml): Ein Lauf, der wegen concurrency wartet, bekäme sonst den
           # Commit von seinem Start und läse veraltete Teile aus public-export/.
-          ref: ${{ github.ref_name }}
+          ref: main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -57,7 +56,7 @@ jobs:
       - name: Mode
         id: mode
         env:
-          BACKFILL_INPUT: ${{ inputs.backfill || github.ref_name == 'paket/349-timeline' }}
+          BACKFILL_INPUT: ${{ inputs.backfill }}
         run: |
           if [ "$BACKFILL_INPUT" = 'true' ] || [ ! -f updates/v1/archive.json ]; then
             echo 'backfill=1' >> "$GITHUB_OUTPUT"
@@ -95,9 +94,7 @@ jobs:
           PATHS: ${{ steps.build.outputs.paths }}
           UNDATED: ${{ steps.build.outputs.undated }}
           MODE: ${{ steps.build.outputs.mode }}
-          BRANCH: ${{ github.ref_name }}
         run: |
-          if [ "$BRANCH" != 'paket/349-timeline' ]; then echo 'Only the package branch'; exit 1; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ ! -d updates ]; then echo 'Nothing yet'; exit 0; fi
@@ -105,4 +102,4 @@ jobs:
           if git diff --cached --quiet; then echo 'Nothing new'; exit 0; fi
           git commit -m "Updates $AS_OF ($MODE: $UPDATES updates, $PATHS paths, $UNDATED undated)"
           # Läuft ein anderer Workflow gerade auch, einmal auf den neuen Stand setzen und erneut versuchen.
-          git push origin "HEAD:refs/heads/$BRANCH" || { git pull --rebase origin "$BRANCH" && git push origin "HEAD:refs/heads/$BRANCH"; }
+          git push || { git pull --rebase origin main && git push; }
