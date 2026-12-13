@@ -1,0 +1,105 @@
+# Timeline für TennoDock (#349): was mit welchem grossen Update kam. Baut `updates/v1/updates.json`, `recent.json`,
+# `archive.json` und die Bilder `art/*.webp` aus DEs Patch Notes (www.warframe.com), den Teilen des DE-Exports in diesem Repo
+# (`public-export/v1/`) und einmal beim Nachholen aus dem Git-Verlauf von WFCD warframe-items und public-export-plus.
+# Täglich nur Seite 1 der Patch Notes und neue Pfade; ein Commit nur, wenn sich etwas geändert hat.
+# Nachholen: von Hand mit `backfill: true` oder beim ersten Lauf ohne `updates/v1/archive.json` (rund 1 GB, bis 1 Stunde).
+# Im TennoDock-Repo liegt dieser Ordner unter `tools/tennodock-data/` (1:1 der Inhalt des Daten-Repos) und läuft dort nicht.
+# Doku: docs/pakete/349-timeline.md und docs/research/349-updates.md im App-Repo.
+name: Updates
+
+on:
+  schedule:
+    # Täglich, abseits der anderen Läufe (KIM 05:43, Secrets 05:17, Sorties 03:19, Public export :07/:37).
+    - cron: '49 4 * * *'
+  # Von Hand: Actions › Updates › Run workflow, oder `gh workflow run updates.yml -R nxtdxve/TennoDock-data -f backfill=true`.
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Rebuild the whole timeline from the history of the game data (about 1 hour)'
+        type: boolean
+        default: false
+  # Eine Änderung an Skript oder Datei von Hand gilt sofort. Commits des Workflows selbst (GITHUB_TOKEN) lösen keinen
+  # neuen Lauf aus.
+  push:
+    branches: [main]
+    paths:
+      - 'updates-file/**'
+      - '.github/workflows/updates.yml'
+
+env:
+  # Items vor Juni 2018 mit ihrem Update aus den Wiki-Werten von WFCD (`introduced`) und public-export-plus (`introducedAt`),
+  # dazu „Vanilla“ (Daves Entscheidung, auch im Release): 'on'. 'off': alles davor in einem Topf „Update 22 und älter“.
+  UPDATES_WIKI: 'on'
+
+permissions:
+  contents: write # Dateien committen
+
+concurrency:
+  group: updates
+  cancel-in-progress: false
+
+jobs:
+  updates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Immer der neueste Stand von main (wie public-export.yml): Ein Lauf, der wegen concurrency wartet, bekäme sonst den
+          # Commit von seinem Start und läse veraltete Teile aus public-export/.
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Test
+        run: node --test "updates-file/**/*.test.mjs"
+      - name: Mode
+        id: mode
+        env:
+          BACKFILL_INPUT: ${{ inputs.backfill }}
+        run: |
+          if [ "$BACKFILL_INPUT" = 'true' ] || [ ! -f updates/v1/archive.json ]; then
+            echo 'backfill=1' >> "$GITHUB_OUTPUT"
+            echo 'Backfill: whole timeline from the history of the game data'
+          else
+            echo 'Daily: newest patch notes and new paths'
+          fi
+      - name: Install cwebp
+        # Nur für neue Bilder; ohne cwebp bleiben sie bis zum nächsten Lauf aus.
+        run: sudo apt-get install -y -q webp || { sudo apt-get update -q && sudo apt-get install -y -q webp; }
+      - name: Clone history
+        if: ${{ steps.mode.outputs.backfill == '1' }}
+        # WFCD ohne Bäume und Blobs (nur Commits; Dateien holt das Skript über raw.githubusercontent.com), plus ganz (rund
+        # 120 MB, Dateien aus dem Klon).
+        env:
+          WFCD_DIR: ${{ runner.temp }}/wfcd
+          PLUS_DIR: ${{ runner.temp }}/plus
+        run: |
+          git clone --quiet --filter=tree:0 --no-checkout --single-branch --branch master https://github.com/WFCD/warframe-items.git "$WFCD_DIR"
+          git clone --quiet --no-checkout --single-branch --branch senpai https://github.com/calamity-inc/warframe-public-export-plus.git "$PLUS_DIR"
+          echo "WFCD: $(git -C "$WFCD_DIR" rev-list --count HEAD) commits, plus: $(git -C "$PLUS_DIR" rev-list --count HEAD) commits"
+      - name: Build
+        id: build
+        env:
+          BACKFILL: ${{ steps.mode.outputs.backfill }}
+          WFCD_DIR: ${{ steps.mode.outputs.backfill == '1' && format('{0}/wfcd', runner.temp) || '' }}
+          PLUS_DIR: ${{ steps.mode.outputs.backfill == '1' && format('{0}/plus', runner.temp) || '' }}
+        run: node updates-file/build.mjs
+      - name: Commit
+        # Werte aus dem Lauf nur über die Umgebung, nie als Ausdruck direkt im Befehl (Script-Injection); das Skript prüft
+        # sie zusätzlich streng (`outputLines`: Zeitpunkt, ganze Zahlen, Art des Laufs).
+        env:
+          AS_OF: ${{ steps.build.outputs.asOf }}
+          UPDATES: ${{ steps.build.outputs.updates }}
+          PATHS: ${{ steps.build.outputs.paths }}
+          UNDATED: ${{ steps.build.outputs.undated }}
+          MODE: ${{ steps.build.outputs.mode }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -d updates ]; then echo 'Nothing yet'; exit 0; fi
+          git add updates
+          if git diff --cached --quiet; then echo 'Nothing new'; exit 0; fi
+          git commit -m "Updates $AS_OF ($MODE: $UPDATES updates, $PATHS paths, $UNDATED undated)"
+          # Läuft ein anderer Workflow gerade auch, einmal auf den neuen Stand setzen und erneut versuchen.
+          git push || { git pull --rebase origin main && git push; }
