@@ -1,0 +1,837 @@
+{
+ "format": "tennodock-updates",
+ "v": 1,
+ "asOf": "2026-12-13T13:44:33Z",
+ "updates": [
+  {
+   "n": 45,
+   "name": "Tau",
+   "date": "2026-12-09",
+   "link": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+   "art": {
+    "card": "art/45-a5f8d5de-640.webp",
+    "hero": "art/45-a5f8d5de-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Brysko/Brysko",
+    "Powersuits/Brysko/BryskoRevolver",
+    "Powersuits/Brysko/Hound/BryskoHoundSuit"
+   ],
+   "items": "recent"
+  },
+  {
+   "n": 44,
+   "name": "Iceblade of Narin",
+   "date": "2026-09-23",
+   "link": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+   "art": {
+    "card": "art/44-28e27539-640.webp",
+    "hero": "art/44-28e27539-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Duelist/Duelist",
+    "Weapons/Tenno/Bows/DuelistBow/DuelistBow",
+    "Powersuits/Geode/CitrinePrime"
+   ],
+   "parts": [
+    {
+     "v": "44.1",
+     "name": "The Icebind",
+     "date": "2026-10-07"
+    }
+   ],
+   "items": "recent"
+  },
+  {
+   "n": 43,
+   "name": "Jade Shadows: Constellations",
+   "date": "2026-06-17",
+   "link": "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+   "art": {
+    "card": "art/43-7c91e30e-640.webp",
+    "hero": "art/43-7c91e30e-1280.webp"
+   },
+   "lead": [
+    "Powersuits/SiriusOrion/OrionSuit",
+    "Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierD",
+    "Powersuits/SiriusOrion/SiriusSuit"
+   ],
+   "parts": [
+    {
+     "v": "43.5",
+     "name": "Amir's Shockwave",
+     "date": "2026-08-12"
+    }
+   ],
+   "items": "recent"
+  },
+  {
+   "n": 42,
+   "name": "The Shadowgrapher",
+   "date": "2026-03-26",
+   "link": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+   "art": {
+    "card": "art/42-948c0c16-640.webp",
+    "hero": "art/42-948c0c16-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Inkblot/Inkblot",
+    "Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
+    "Powersuits/Werewolf/VorunaPrime"
+   ],
+   "items": "recent"
+  },
+  {
+   "n": 41,
+   "name": "The Old Peace",
+   "date": "2025-12-10",
+   "link": "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+   "art": {
+    "card": "art/41-f683f28b-640.webp",
+    "hero": "art/41-f683f28b-1280.webp"
+   },
+   "lead": [
+    "Powersuits/DemonFrame/DemonFrame",
+    "Weapons/Tenno/Bayonet/TnBayonetRifleWeapon",
+    "Powersuits/Gyre/GyrePrime"
+   ],
+   "parts": [
+    {
+     "v": "41.1",
+     "name": "Vauban Heirloom",
+     "date": "2026-02-11"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 40,
+   "name": "The Vallis Undermind",
+   "date": "2025-10-15",
+   "link": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+   "art": {
+    "card": "art/40-1077fd4d-640.webp",
+    "hero": "art/40-1077fd4d-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Nokko/Nokko",
+    "Weapons/Tenno/Archwing/Primary/NokkoArchGun/NokkoArchGun",
+    "Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon"
+   ],
+   "syndicates": [
+    "NightcapJournalSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 39,
+   "name": "Isleweaver",
+   "date": "2025-06-25",
+   "link": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+   "art": {
+    "card": "art/39-480bfc89-640.webp",
+    "hero": "art/39-480bfc89-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Oraxia/Oraxia",
+    "Weapons/Tenno/Melee/Whips/SpiderWhip/SpiderWhipWeapon",
+    "Powersuits/Sentient/CalibanPrime"
+   ],
+   "parts": [
+    {
+     "v": "39.1",
+     "name": "Caliban Prime",
+     "date": "2025-08-26"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 38,
+   "name": "Warframe: 1999",
+   "date": "2024-12-13",
+   "link": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+   "art": {
+    "card": "art/38-5e3eac3c-640.webp",
+    "hero": "art/38-5e3eac3c-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Frumentarius/Frumentarius",
+    "Powersuits/Frumentarius/ExaltedSniper",
+    "Powersuits/Temple/Temple"
+   ],
+   "parts": [
+    {
+     "v": "38.5",
+     "name": "Techrot Encore",
+     "date": "2025-03-19"
+    }
+   ],
+   "syndicates": [
+    "HexSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 37,
+   "name": "Koumei & the Five Fates",
+   "date": "2024-10-02",
+   "link": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+   "art": {
+    "card": "art/37-275b3948-640.webp",
+    "hero": "art/37-275b3948-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Koumei/Koumei",
+    "Weapons/Tenno/LongGuns/Gunbrella/ShrineMaidenGunbrellaWeapon",
+    "Powersuits/BrokenFrame/XakuPrime"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 36,
+   "name": "Jade Shadows",
+   "date": "2024-06-18",
+   "link": "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+   "art": {
+    "card": "art/36-e5695809-640.webp",
+    "hero": "art/36-e5695809-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Choir/Choir",
+    "Powersuits/Choir/ChoirEruptWeapon",
+    "Types/Sentinels/SentinelPowersuits/NautilusPrimeSentinelPowerSuit"
+   ],
+   "parts": [
+    {
+     "v": "36.1",
+     "name": "The Lotus Eaters",
+     "date": "2024-08-21"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 35,
+   "name": "Whispers in the Walls",
+   "date": "2023-12-13",
+   "link": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+   "art": {
+    "card": "art/35-3bd16260-640.webp",
+    "hero": "art/35-3bd16260-1280.webp"
+   },
+   "lead": [
+    "Powersuits/ConcreteFrame/ConcreteFrame",
+    "Weapons/Tenno/Archwing/Primary/TnConcreteArchgun/TnConcreteArchgunWeapon",
+    "Powersuits/Pagemaster/Pagemaster"
+   ],
+   "parts": [
+    {
+     "v": "35.5",
+     "name": "Dante Unbound",
+     "date": "2024-03-27"
+    }
+   ],
+   "syndicates": [
+    "EntratiLabSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 34,
+   "name": "Abyss of Dagath",
+   "date": "2023-10-18",
+   "link": "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+   "art": {
+    "card": "art/34-2257df3c-640.webp",
+    "hero": "art/34-2257df3c-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Dagath/Dagath",
+    "Weapons/Tenno/Melee/Swords/TnDagathBladeWhip/TnDagathBladeWhip",
+    "Powersuits/Devourer/GrendelPrime"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 33,
+   "name": "The Duviri Paradox",
+   "date": "2023-04-26",
+   "link": "https://www.warframe.com/en/patch-notes/pc/33-0-0",
+   "art": {
+    "card": "art/33-153e6e18-640.webp",
+    "hero": "art/33-153e6e18-1280.webp"
+   },
+   "lead": [
+    "Powersuits/PaxDuviricus/PaxDuviricus",
+    "Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon",
+    "Powersuits/Wisp/WispPrime"
+   ],
+   "parts": [
+    {
+     "v": "33.5",
+     "name": "The Seven Crimes of Kullervo",
+     "date": "2023-06-21"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 32,
+   "name": "Veilbreaker",
+   "date": "2022-09-07",
+   "link": "https://www.warframe.com/en/patch-notes/pc/32-0-0",
+   "art": {
+    "card": "art/32-d1d061ff-640.webp",
+    "hero": "art/32-d1d061ff-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Hoplite/Hoplite",
+    "Weapons/Grineer/Melee/GrnSharbola/GrnSharbolaWeapon",
+    "Types/Sentinels/SentinelPowersuits/PrimeShadePowerSuit"
+   ],
+   "parts": [
+    {
+     "v": "32.2",
+     "name": "Lua's Prey",
+     "date": "2022-11-30"
+    },
+    {
+     "v": "32.3",
+     "name": "Citrine's Last Wish",
+     "date": "2023-02-15"
+    }
+   ],
+   "syndicates": [
+    "KahlSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 31,
+   "name": "The New War",
+   "date": "2021-12-15",
+   "link": "https://www.warframe.com/en/patch-notes/pc/31-0-0",
+   "art": {
+    "card": "art/31-9187c38f-640.webp",
+    "hero": "art/31-9187c38f-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Sentient/Sentient",
+    "Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep",
+    "Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit"
+   ],
+   "parts": [
+    {
+     "v": "31.5",
+     "name": "Angels of the Zariman",
+     "date": "2022-04-27"
+    }
+   ],
+   "syndicates": [
+    "ZarimanSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 30,
+   "name": "Call of the Tempestarii",
+   "date": "2021-04-13",
+   "link": "https://www.warframe.com/en/patch-notes/pc/30-0-0",
+   "art": {
+    "card": "art/30-1795dd74-640.webp",
+    "hero": "art/30-1795dd74-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Wraith/Wraith",
+    "Powersuits/Wraith/ReaperMeleeWeapon",
+    "Powersuits/Yareli/Yareli"
+   ],
+   "parts": [
+    {
+     "v": "30.5",
+     "name": "Sisters of Parvos",
+     "date": "2021-07-06"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 29,
+   "name": "Heart of Deimos",
+   "date": "2020-08-25",
+   "link": "https://www.warframe.com/en/patch-notes/pc/29-0-0",
+   "art": {
+    "card": "art/29-cc074c73-640.webp",
+    "hero": "art/29-cc074c73-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Alchemist/Alchemist",
+    "Types/Enemies/Orokin/Entrati/EntratiTech/NechroTech/ExaltedArtilleryWeapon",
+    "Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit"
+   ],
+   "syndicates": [
+    "EntratiSyndicate",
+    "NecraloidSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 28,
+   "name": "The Deadlock Protocol",
+   "date": "2020-06-11",
+   "link": "https://www.warframe.com/en/patch-notes/pc/28-0-0",
+   "art": {
+    "card": "art/28-36f2aa36-640.webp",
+    "hero": "art/28-36f2aa36-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Odalisk/Odalisk",
+    "Powersuits/Berserker/BerserkerMelee",
+    "Powersuits/Sandman/InarosPrime"
+   ],
+   "parts": [
+    {
+     "v": "28.1",
+     "name": "The Steel Path",
+     "date": "2020-07-08"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 27,
+   "name": "Empyrean",
+   "date": "2019-12-13",
+   "link": "https://www.warframe.com/en/patch-notes/pc/27-0-0",
+   "art": {
+    "card": "art/27-e68d9e3c-640.webp",
+    "hero": "art/27-e68d9e3c-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Fairy/TitaniaPrime",
+    "Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
+    "Powersuits/Ranger/IvaraPrime"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 26,
+   "name": "The Old Blood",
+   "date": "2019-10-31",
+   "link": "https://www.warframe.com/en/patch-notes/pc/26-0-0",
+   "art": {
+    "card": "art/26-85ce7eec-640.webp",
+    "hero": "art/26-85ce7eec-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Devourer/Devourer",
+    "Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher",
+    "Types/Game/CatbrowPet/VampireCatbrowPetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 25,
+   "name": "The Jovian Concord",
+   "date": "2019-05-22",
+   "link": "https://www.warframe.com/en/patch-notes/pc/25-0-0",
+   "art": {
+    "card": "art/25-5102165f-640.webp",
+    "hero": "art/25-5102165f-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Wisp/Wisp",
+    "Weapons/Corpus/LongGuns/CrpFreezeRay/Vandal/CrpFreezeRayVandalRifle",
+    "Types/Sentinels/SentinelPowersuits/PrimeDethCubePowerSuit"
+   ],
+   "parts": [
+    {
+     "v": "25.7",
+     "name": "Saint of Altra",
+     "date": "2019-08-29"
+    }
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 24,
+   "name": "Fortuna",
+   "date": "2018-11-08",
+   "link": "https://www.warframe.com/en/patch-notes/pc/24-0-0",
+   "art": {
+    "card": "art/24-1c4facf0-640.webp",
+    "hero": "art/24-1c4facf0-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Garuda/Garuda",
+    "Types/Friendly/Pets/MoaPets/MoaPetComponents/CryoxionWeapon",
+    "Types/Sentinels/SentinelPowersuits/RadarPowerSuit"
+   ],
+   "parts": [
+    {
+     "v": "24.4",
+     "name": "Buried Debts",
+     "date": "2019-03-08"
+    }
+   ],
+   "syndicates": [
+    "SolarisSyndicate",
+    "VoxSyndicate",
+    "VentKidsSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 23,
+   "name": "The Sacrifice",
+   "date": "2018-06-15",
+   "link": "https://www.warframe.com/en/patch-notes/pc/23-0-0",
+   "art": {
+    "card": "art/23-fb3116d4-640.webp",
+    "hero": "art/23-fb3116d4-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Excalibur/ExcaliburUmbra",
+    "Weapons/Grineer/Pistols/GrineerBulbousSMG/Prisma/PrismaTwinGremlinsWeapon",
+    "Powersuits/Revenant/Revenant"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 22,
+   "name": "Plains of Eidolon",
+   "date": "2017-10-12",
+   "link": "https://www.warframe.com/en/patch-notes/pc/22-0-0",
+   "art": {
+    "card": "art/22-9c627bae-640.webp",
+    "hero": "art/22-9c627bae-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Glass/Glass",
+    "Weapons/Grineer/LongGuns/GrnFourBarrelRifle/GrnFourBarrelRifleWeapon",
+    "Powersuits/Khora/Kavat/KhoraKavatPowerSuit"
+   ],
+   "syndicates": [
+    "CetusSyndicate",
+    "QuillsSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 21,
+   "name": "Chains of Harrow",
+   "date": "2017-06-29",
+   "link": "https://www.warframe.com/en/patch-notes/pc/21-0-0",
+   "art": {
+    "card": "art/21-c4f8bec5-640.webp",
+    "hero": "art/21-c4f8bec5-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Priest/Priest",
+    "Weapons/Corpus/Bow/Longbow/CrpBow",
+    "Powersuits/Pirate/HydroidPrime"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 20,
+   "name": "Octavia's Anthem",
+   "date": "2017-03-24",
+   "link": "https://www.warframe.com/en/patch-notes/pc/20-0-0",
+   "art": {
+    "card": "art/20-573a769e-640.webp",
+    "hero": "art/20-573a769e-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Bard/Bard",
+    "Weapons/Corpus/LongGuns/Machinegun/SupraVandal",
+    "Powersuits/Paladin/PaladinPrime"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 19,
+   "name": "The War Within",
+   "date": "2016-11-12",
+   "link": "https://www.warframe.com/en/patch-notes/pc/19-0-0",
+   "art": {
+    "card": "art/19-c48a4cc1-640.webp",
+    "hero": "art/19-c48a4cc1-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Infestation/Infestation",
+    "Types/Sentinels/SentinelWeapons/Gremlin",
+    "Types/Game/KubrowPet/ChargerKubrowPetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 18,
+   "name": "The Second Dream",
+   "date": "2015-12-03",
+   "link": "https://www.warframe.com/en/patch-notes/pc/18-0-0",
+   "art": {
+    "card": "art/18-3a18c604-640.webp",
+    "hero": "art/18-3a18c604-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Fairy/Fairy",
+    "Weapons/Cephalon/Melee/Hammer/CephHammerWeapon",
+    "Types/Game/CatbrowPet/CheshireCatbrowPetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 17,
+   "name": "Echoes of the Sentient",
+   "date": "2015-07-31",
+   "link": "https://www.warframe.com/en/patch-notes/pc/17-0-0",
+   "art": {
+    "card": "art/17-27c929da-640.webp",
+    "hero": "art/17-27c929da-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Brawler/Brawler",
+    "Types/Sentinels/SentinelWeapons/PrismaBurstLaserPistol",
+    "Types/Game/KubrowPet/RetrieverKubrowPetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 16,
+   "name": "Sanctuary",
+   "date": "2015-03-20",
+   "link": "https://www.warframe.com/en/patch-notes/pc/16-0-0",
+   "art": {
+    "card": "art/16-2f73af57-640.webp",
+    "hero": "art/16-2f73af57-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Dragon/Dragon",
+    "Weapons/Cephalon/Primary/CephPrimary/CephPrimary",
+    "Types/Sentinels/SentinelPowersuits/PrimeCarrierPowerSuit"
+   ],
+   "syndicates": [
+    "ConclaveSyndicate",
+    "LibrarySyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 15,
+   "name": "Archwing",
+   "date": "2014-10-24",
+   "link": "https://www.warframe.com/en/patch-notes/pc/15-0-0",
+   "art": {
+    "card": "art/15-ff96bdd9-640.webp",
+    "hero": "art/15-ff96bdd9-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Cowgirl/Cowgirl",
+    "Weapons/Corpus/LongGuns/CrpBFG/CrpBFG",
+    "Powersuits/Magician/Magician"
+   ],
+   "syndicates": [
+    "SteelMeridianSyndicate",
+    "ArbitersSyndicate",
+    "CephalonSudaSyndicate",
+    "PerrinSyndicate",
+    "RedVeilSyndicate",
+    "NewLokaSyndicate"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 14,
+   "name": "The Mad Cephalon",
+   "date": "2014-07-18",
+   "link": "https://www.warframe.com/en/patch-notes/pc/14-0-0",
+   "art": {
+    "card": "art/14-5ea7b40e-640.webp",
+    "hero": "art/14-5ea7b40e-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Harlequin/Harlequin",
+    "Weapons/Corpus/LongGuns/CrpFreezeRay/CrpFreezeRayRifle",
+    "Types/Game/KubrowPet/AdventurerKubrowPetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 13,
+   "name": "Dark Sectors",
+   "date": "2014-04-10",
+   "link": "https://www.warframe.com/en/patch-notes/pc/13-0-0",
+   "art": {
+    "card": "art/13-427baa30-640.webp",
+    "hero": "art/13-427baa30-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Pirate/Pirate",
+    "Weapons/Corpus/LongGuns/ChainLightningGun/ChainLightningRifle",
+    "Types/Sentinels/SentinelPowersuits/PrimeWyrmPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 12,
+   "name": "Zephyr Rises",
+   "date": "2014-02-06",
+   "link": "https://www.warframe.com/en/patch-notes/pc/12-0-0",
+   "art": {
+    "card": "art/12-f34711c5-640.webp",
+    "hero": "art/12-f34711c5-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Tengu/Tengu",
+    "Types/Sentinels/SentinelWeapons/SentGlaiveWeapon",
+    "Types/Sentinels/SentinelPowersuits/MeleePetPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 11,
+   "name": "Valkyr Unleashed",
+   "date": "2013-11-21",
+   "link": "https://www.warframe.com/en/patch-notes/pc/11-0-0",
+   "art": {
+    "card": "art/11-c79c2fa2-640.webp",
+    "hero": "art/11-c79c2fa2-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Berserker/Berserker",
+    "Weapons/Corpus/LongGuns/CorpusUMP/CorpusUMP",
+    "Powersuits/Paladin/Paladin"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 10,
+   "name": "Shadows of the Dead",
+   "date": "2013-09-14",
+   "link": "https://www.warframe.com/en/patch-notes/pc/10-0-0",
+   "art": {
+    "card": "art/10-8f406e67-640.webp",
+    "hero": "art/10-8f406e67-1280.webp"
+   },
+   "lead": [
+    "Powersuits/Necro/Necro",
+    "Types/Sentinels/SentinelWeapons/SentBioWeapon",
+    "Types/Sentinels/SentinelPowersuits/CarrierPowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 9,
+   "name": "Vor's Revenge",
+   "date": "2013-07-13",
+   "link": "https://www.warframe.com/en/patch-notes/pc/9-0-0",
+   "art": {
+    "card": "art/9-24434794-640.webp",
+    "hero": "art/9-24434794-1280.webp"
+   },
+   "lead": [
+    "Powersuits/AntiMatter/Anti",
+    "Weapons/ClanTech/Energy/CrpLaserPistol",
+    "Weapons/Grineer/GrineerPistol/GrineerAkimboPistol"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 8,
+   "name": "Rise of the Warlords",
+   "date": "2013-05-23",
+   "link": "https://www.warframe.com/en/patch-notes/pc/8-0-0",
+   "art": {
+    "card": "art/8-4a99595f-640.webp",
+    "hero": "art/8-4a99595f-1280.webp"
+   },
+   "lead": [
+    "Types/Sentinels/SentinelWeapons/DethMachineRifle",
+    "Types/Sentinels/SentinelPowersuits/DethCubePowerSuit",
+    "Weapons/ClanTech/Bio/AcidDartPistol"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 7,
+   "name": "Stormbringer",
+   "date": "2013-03-18",
+   "link": "https://www.warframe.com/en/patch-notes/pc/7-0-0",
+   "lead": [
+    "Powersuits/Banshee/Banshee",
+    "Types/Sentinels/SentinelWeapons/BurstLaserPistol",
+    "Types/Sentinels/SentinelPowersuits/ShadePowerSuit"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 6,
+   "name": "New Stompin’ Grounds",
+   "date": "2013-01-30",
+   "link": "https://www.warframe.com/en/patch-notes/pc/6-0-0",
+   "lead": [
+    "Powersuits/Frost/Frost",
+    "Weapons/Grineer/GrineerPistol/GrnHeavyPistol",
+    "Powersuits/Jade/Jade"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 5,
+   "name": "",
+   "date": "2012-12-19",
+   "link": "https://www.warframe.com/en/patch-notes/pc/5-0-0",
+   "lead": [
+    "Powersuits/Excalibur/ExcaliburPrime",
+    "Weapons/Tenno/Akimbo/AkimboAutoPistols",
+    "Weapons/Tenno/Melee/Axe/AxeWeapon"
+   ],
+   "items": "archive"
+  },
+  {
+   "n": 4,
+   "name": "",
+   "date": "2012-11-02",
+   "link": "https://www.warframe.com/en/patch-notes/pc/4-0-0",
+   "lead": [],
+   "items": "archive"
+  },
+  {
+   "n": 3,
+   "name": "",
+   "date": "2012-10-30",
+   "link": "https://www.warframe.com/en/patch-notes/pc/3-0-0",
+   "lead": [],
+   "items": "archive"
+  },
+  {
+   "n": 2,
+   "name": "",
+   "date": "2012-10-29",
+   "link": "https://www.warframe.com/en/patch-notes/pc/2-0-0",
+   "lead": [],
+   "items": "archive"
+  },
+  {
+   "n": 1,
+   "name": "",
+   "date": "2012-10-26",
+   "link": "https://www.warframe.com/en/patch-notes/pc/1-0-0",
+   "lead": [],
+   "items": "archive"
+  },
+  {
+   "n": 0,
+   "name": "Vanilla",
+   "date": "2012-10-25",
+   "lead": [
+    "Powersuits/Ember/Ember",
+    "Weapons/Tenno/Akimbo/AkimboPistol",
+    "Powersuits/Excalibur/Excalibur"
+   ],
+   "items": "archive"
+  }
+ ]
+}
