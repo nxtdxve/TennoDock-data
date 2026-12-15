@@ -1,0 +1,41 @@
+{
+ "note": "Timeline (#349) by hand. titles: DE card title -> update number, for cards without a readable link. updates.<n>: name or date that DE writes oddly or lacks; parts: partial updates with their own name (v, name, date only where DE has none), oldest first; syndicates: syndicate tags with ranks that came with the update (research 3.1); lead: up to 3 lead items (paths without /Lotus/), otherwise chosen automatically. Sources: DE patch notes (www.warframe.com/en/patch-notes), research doc 349-updates.md in the app repo.",
+ "titles": {
+  "Warframe: Archwing": 15,
+  "Warframe: Sanctuary": 16
+ },
+ "updates": {
+  "7": { "name": "Stormbringer" },
+  "8": { "name": "Rise of the Warlords" },
+  "10": { "name": "Shadows of the Dead" },
+  "15": {
+   "name": "Archwing",
+   "syndicates": ["SteelMeridianSyndicate", "ArbitersSyndicate", "CephalonSudaSyndicate", "PerrinSyndicate", "RedVeilSyndicate", "NewLokaSyndicate"]
+  },
+  "16": { "name": "Sanctuary", "syndicates": ["ConclaveSyndicate", "LibrarySyndicate"] },
+  "17": { "name": "Echoes of the Sentient" },
+  "22": { "syndicates": ["CetusSyndicate", "QuillsSyndicate"] },
+  "24": {
+   "parts": [{ "v": "24.4", "name": "Buried Debts" }],
+   "syndicates": ["SolarisSyndicate", "VoxSyndicate", "VentKidsSyndicate"]
+  },
+  "25": { "parts": [{ "v": "25.7", "name": "Saint of Altra" }] },
+  "28": { "parts": [{ "v": "28.1", "name": "The Steel Path" }] },
+  "29": { "syndicates": ["EntratiSyndicate", "NecraloidSyndicate"] },
+  "30": { "parts": [{ "v": "30.5", "name": "Sisters of Parvos" }] },
+  "31": { "parts": [{ "v": "31.5", "name": "Angels of the Zariman" }], "syndicates": ["ZarimanSyndicate"] },
+  "32": {
+   "parts": [{ "v": "32.2", "name": "Lua's Prey" }, { "v": "32.3", "name": "Citrine's Last Wish" }],
+   "syndicates": ["KahlSyndicate"]
+  },
+  "33": { "parts": [{ "v": "33.5", "name": "The Seven Crimes of Kullervo" }] },
+  "35": { "parts": [{ "v": "35.5", "name": "Dante Unbound" }], "syndicates": ["EntratiLabSyndicate"] },
+  "36": { "parts": [{ "v": "36.1", "name": "The Lotus Eaters" }] },
+  "38": { "parts": [{ "v": "38.5", "name": "Techrot Encore" }], "syndicates": ["HexSyndicate"] },
+  "39": { "parts": [{ "v": "39.1", "name": "Caliban Prime", "date": "2025-08-26" }] },
+  "40": { "syndicates": ["NightcapJournalSyndicate"] },
+  "41": { "parts": [{ "v": "41.1", "name": "Vauban Heirloom" }] },
+  "43": { "parts": [{ "v": "43.5", "name": "Amir's Shockwave" }] },
+  "44": { "parts": [{ "v": "44.1", "name": "The Icebind" }] }
+ }
+}

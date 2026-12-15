@@ -1044,3 +1044,78 @@ boss, its faction and the modifier of each mission. Without a name it shows a re
 - `sorties-file/`: the script (Node 20 or newer, no dependencies), the rules for the names (`lib/sortie-names.mjs`) and the
   tests: `node --test "sorties-file/**/*.test.mjs"`. Run it locally with `node sorties-file/build.mjs`.
 - `.github/workflows/sorties.yml`: the daily workflow. Run it by hand under *Actions › Sortie names › Run workflow*.
+
+## Update timeline
+
+`updates/v1/` says which major Warframe update brought which item: warframes and all other masterables, mods, arcanes,
+quests, cosmetics, glyphs and other flavour items, decorations and Incarnon adapters. TennoDock shows it as a timeline
+with the image and the lead items of each update and marks what a player still misses from it.
+
+- **Sources:** the patch notes of Digital Extremes (`www.warframe.com/en/patch-notes`, the list of updates with their
+  names, dates and images), the public export parts in this repository (`public-export/v1/`, new items every day), and once
+  for the backfill the Git history of [WFCD warframe-items](https://github.com/WFCD/warframe-items) (MIT, from June 2018)
+  and of [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus) (MIT, from June 2024).
+  With `UPDATES_WIKI: 'on'` (the default) items from before June 2018 get their update from the values WFCD takes from
+  the WARFRAME Wiki (`introduced`) or from `introducedAt` of public-export-plus, and the list starts with "Vanilla". Later
+  items take the wiki value too where it does not contradict the history (a source lists an item after its update, never
+  before). With `'off'` items from before June 2018 share one entry "Update 22 and older".
+- **Updated:** once a day (04:49 UTC): page 1 of the patch notes, new images, and items that are new in the public
+  export go to the newest update (or its newest named partial update). A commit only when something changes. The whole
+  timeline is rebuilt by hand (*Actions › Updates › Run workflow* with *backfill*) or on the first run.
+- Images are the patch notes images of Digital Extremes as WebP (640 and 1280 pixels wide); each is downloaded once.
+- TennoDock is not affiliated with Digital Extremes or WFCD.
+
+### Format (version 1)
+
+```json
+{
+  "format": "tennodock-updates",
+  "v": 1,
+  "asOf": "2026-12-13T06:12:00Z",
+  "updates": [
+    {
+      "n": 44,
+      "name": "Iceblade of Narin",
+      "date": "2026-09-23",
+      "link": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+      "art": { "card": "art/44-1a2b3c4d-640.webp", "hero": "art/44-1a2b3c4d-1280.webp" },
+      "lead": ["Powersuits/Example/Example"],
+      "parts": [{ "v": "44.1", "name": "The Icebind", "date": "2026-10-07" }],
+      "items": "recent"
+    }
+  ]
+}
+```
+
+```json
+{
+  "format": "tennodock-update-items",
+  "v": 1,
+  "asOf": "2026-12-13T06:12:00Z",
+  "updates": {
+    "44": { "items": ["Powersuits/Example/Example"], "parts": { "44.1": ["Upgrades/Mods/Example/ExampleMod"] } }
+  }
+}
+```
+
+- `updates.json`: one entry per major update, newest first; `n: 0` is "Vanilla". `name` without "Update 45:", `date` the
+  release day, `link` the patch notes page, `art` both image sizes (`<n>-<first 8 hex of the sha256 of the original>`),
+  `lead` up to 3 lead items, `parts` named partial updates (oldest first), `syndicates` syndicates that came with the
+  update, `items` the file with its paths. With `UPDATES_WIKI: 'off'` the last entry is `{ "n": 22, "older": true }`.
+- `recent.json` holds the paths of the 4 newest major updates, `archive.json` all others. Paths are game paths without
+  `/Lotus/`, sorted; each path is in one place only. An item stays where it first appeared.
+- `asOf` changes only when the file changes. An incompatible change gets a new folder (`updates/v2/`).
+
+### Other files
+
+- `updates/v1/undated.json`: items the history cannot place, with the reason (`older`: before June 2018 without a wiki
+  value, `coverage`: the source began to list them later, `ambiguous`, `conflict`, `unseen`, `orphan`) and their English
+  name. A work list; apps do not load it.
+- `updates/v1/notes.json`: the patch notes cards the script uses (title, date, image) and the updates from the wiki
+  values. `updates/v1/art/sources.json`: each original image address with its hash, so no image is downloaded twice.
+  Apps load neither.
+- `updates-file/`: the script (Node 22 or newer, git, `cwebp`, no dependencies), the entries by hand (`manual.json`: names
+  DE writes oddly, named partial updates, syndicates, lead items) and the tests: `node --test "updates-file/**/*.test.mjs"`.
+  Run it locally with `node updates-file/build.mjs` from the root of the repository (daily mode; the backfill needs
+  `BACKFILL=1`, `WFCD_DIR` and `PLUS_DIR`, see the workflow).
+- `.github/workflows/updates.yml`: the daily workflow.
