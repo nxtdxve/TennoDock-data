@@ -1,10 +1,10 @@
 {
  "format": "tennodock-public-export",
  "v": 1,
- "generatedAt": "2026-12-12T09:21:56Z",
+ "generatedAt": "2026-12-16T07:57:07Z",
  "index": {
-  "en": "85b4d8c2fbbdc584",
-  "de": "9bef7e823158161e"
+  "en": "3b7b00f7de818f24",
+  "de": "e27f575a84e72cfb"
  },
  "parts": {
   "catalog/fusionBundles": {
@@ -22,7 +22,7 @@
    "bytes": 986811
   },
   "catalog/relics": {
-   "entry": "ExportRelicArcane_en.json!00_GmQHBMArBK+7v1PAaF8kIw",
+   "entry": "ExportRelicArcane_en.json!00_NsUP1J2jOnWSh7lGAjUeQA",
    "format": "catalog-6/part-1",
    "file": "parts/catalog/relics.34458c685a89d5c5.json",
    "sha256": "34458c685a89d5c5988fb4dd3a716b4ce2de458cfe1b9d792b1d8ad8ce227275",
@@ -57,7 +57,7 @@
    "bytes": 21710
   },
   "catalog/weapons": {
-   "entry": "ExportWeapons_en.json!00_1ErZaSoEgAj2Rc+b7Odw5w",
+   "entry": "ExportWeapons_en.json!00_5BzIAsfzFhWJPJ5gYrkdnQ",
    "format": "catalog-6/part-1",
    "file": "parts/catalog/weapons.e1a21bf570e67932.json",
    "sha256": "e1a21bf570e67932c96e7fb85ec90ccfbd91ab83f6ea85a0b3dfd1277a89fb57",
@@ -78,14 +78,14 @@
    "bytes": 402
   },
   "images": {
-   "entry": "ExportManifest.json!00_8zfqXpN2Ltp5QNDEXM2Lhg",
+   "entry": "ExportManifest.json!00_ehMKQnsEgivLa9zKMNr0HQ",
    "format": "images-1",
-   "file": "parts/images.2d98f42772f6cf17.json",
-   "sha256": "2d98f42772f6cf17d4efbf0cbf7ed9c42fde75d15d1321c1e0525ccba5e83cfe",
+   "file": "parts/images.b53c7c017b879869.json",
+   "sha256": "b53c7c017b8798698262974fe595bd50e05de4b952931a5140a0f54814e41aa0",
    "bytes": 3267189
   },
   "modstats/de/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_de.json!00_ADB8qvoUUNG7Dg9yXdt0zg",
+   "entry": "ExportRelicArcane_de.json!00_MSo-4MjeY-voSgKdCMb81g",
    "format": "modstats-4/part-1",
    "file": "parts/modstats/de/ExportRelicArcane.c242d3325da5c8d7.json",
    "sha256": "c242d3325da5c8d77340dc22d059de8dc3a085a0338c81d15d893b57802222ce",
@@ -99,7 +99,7 @@
    "bytes": 375067
   },
   "modstats/en/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_en.json!00_GmQHBMArBK+7v1PAaF8kIw",
+   "entry": "ExportRelicArcane_en.json!00_NsUP1J2jOnWSh7lGAjUeQA",
    "format": "modstats-4/part-1",
    "file": "parts/modstats/en/ExportRelicArcane.e4b1ea4d0989a67e.json",
    "sha256": "e4b1ea4d0989a67ef001be00c4974deec3dd66760b2bec112762f5376d7d940d",
@@ -162,7 +162,7 @@
    "bytes": 22
   },
   "names/de/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_de.json!00_ADB8qvoUUNG7Dg9yXdt0zg",
+   "entry": "ExportRelicArcane_de.json!00_MSo-4MjeY-voSgKdCMb81g",
    "format": "names-3/part-1",
    "file": "parts/names/de/ExportRelicArcane.1fbaac916400a493.json",
    "sha256": "1fbaac916400a493f48d778035ff0ab6659f7c4cc738a278035d25827654e66e",
@@ -204,7 +204,7 @@
    "bytes": 29419
   },
   "names/de/ExportWeapons": {
-   "entry": "ExportWeapons_de.json!00_sj-7u4vIlwDZBP86LNZe0g",
+   "entry": "ExportWeapons_de.json!00_h8GHLvI3-NtK1rKT5S23Og",
    "format": "names-3/part-1",
    "file": "parts/names/de/ExportWeapons.49127f824eb32a10.json",
    "sha256": "49127f824eb32a10e4800e5c6f6bbaaf3653210a8bd0a6f541dddf1d6b3aaa39",
@@ -260,7 +260,7 @@
    "bytes": 22
   },
   "names/en/ExportRelicArcane": {
-   "entry": "ExportRelicArcane_en.json!00_GmQHBMArBK+7v1PAaF8kIw",
+   "entry": "ExportRelicArcane_en.json!00_NsUP1J2jOnWSh7lGAjUeQA",
    "format": "names-3/part-1",
    "file": "parts/names/en/ExportRelicArcane.37e59837da4dc516.json",
    "sha256": "37e59837da4dc516a4666c96d7b4c74a35e2af3ba4333cdcfea3227d63324ed8",
@@ -302,7 +302,7 @@
    "bytes": 28926
   },
   "names/en/ExportWeapons": {
-   "entry": "ExportWeapons_en.json!00_1ErZaSoEgAj2Rc+b7Odw5w",
+   "entry": "ExportWeapons_en.json!00_5BzIAsfzFhWJPJ5gYrkdnQ",
    "format": "names-3/part-1",
    "file": "parts/names/en/ExportWeapons.a816da9c52567950.json",
    "sha256": "a816da9c52567950c88f0dbe0c5d33143717e5c21295ca406a34b78079b2f42a",
@@ -323,17 +323,17 @@
    "bytes": 64846
   },
   "regions/de": {
-   "entry": "ExportRegions_de.json!00_Viy+kf58XDPaqu3HVHMZsA",
+   "entry": "ExportRegions_de.json!00_65A+Etc0kCUQs1ckRoomuQ",
    "format": "regions-1",
-   "file": "parts/regions/de.ac2d70d743390b92.json",
-   "sha256": "ac2d70d743390b928d18d52e6933a26cf243e9f4bab769f1d9af19e2132b0a31",
+   "file": "parts/regions/de.709872ae99bdbc63.json",
+   "sha256": "709872ae99bdbc6363b100f46fc414b3388a11f91cf0871e24b091c6a2115439",
    "bytes": 14261
   },
   "regions/en": {
-   "entry": "ExportRegions_en.json!00_nFqEEIDx4EqZHTRxjYhDfA",
+   "entry": "ExportRegions_en.json!00_VKSo6r8CyVdZXZUwOzN6cQ",
    "format": "regions-1",
-   "file": "parts/regions/en.3e215f8d98a14ca0.json",
-   "sha256": "3e215f8d98a14ca0b81f0e0aa54bb3c3c47c123512bd4dc347dc2462850e8425",
+   "file": "parts/regions/en.f043f3487e46130d.json",
+   "sha256": "f043f3487e46130d54998322c310d97ff540498833d339a91c3710bf506a4ada",
    "bytes": 14261
   }
  }
