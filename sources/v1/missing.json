@@ -1,8 +1,8 @@
 {
  "format": "tennodock-sources-missing",
  "v": 1,
- "asOf": "2026-11-24",
- "generatedAt": "2026-11-24T18:14:55Z",
+ "asOf": "2026-12-16",
+ "generatedAt": "2026-12-16T02:36:49Z",
  "categories": {
   "fragments": {
    "total": 181,
@@ -23,27 +23,82 @@
    "missing": []
   },
   "captura": {
-   "total": 205,
+   "total": 219,
    "missing": [
     {
-     "path": "/Lotus/Types/Items/MiscItems/PhotoboothTileTWWMountainPeakHub",
-     "name": "Yuvan Peak Scene",
-     "since": "2026-11-07"
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubCasino",
+     "name": "Lastbloom Lounge Scene",
+     "since": "2026-12-16"
     },
     {
-     "path": "/Lotus/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarMelicaLab",
-     "name": "Melica's Laboratory Scene",
-     "since": "2026-11-07"
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubDocks",
+     "name": "Manifold 90-BF Scene",
+     "since": "2026-12-16"
     },
     {
-     "path": "/Lotus/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarMelicaLabTreasureRoom",
-     "name": "Glacial Laboratory Scene",
-     "since": "2026-11-07"
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubJunkyard",
+     "name": "Elder Rustgarden Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino",
+     "name": "New Caradosi Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks",
+     "name": "Plantux Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard",
+     "name": "Locorda Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultFiltration",
+     "name": "Fornax Filtration Vault Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultIncubation",
+     "name": "Fornax Incubation Vault Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultNostalgia",
+     "name": "Fornax Trophy Vault Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway",
+     "name": "Sanctum Novum Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaBoss",
+     "name": "Thumper Graveyard Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaCannon",
+     "name": "Wartorn Perita Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaHub",
+     "name": "Keepers of the Old Ways Scene",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothPeritaHMFlora",
+     "name": "Oasis of Hope Scene",
+     "since": "2026-12-16"
     }
    ]
   },
   "sigils": {
-   "total": 337,
+   "total": 343,
    "missing": [
     {
      "path": "/Lotus/Upgrades/Skins/Sigils/CNYRoosterCYSigil",
@@ -111,6 +166,31 @@
      "since": "2026-11-07"
     },
     {
+     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive",
+     "name": "Blockbuster Sigil",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour",
+     "name": "Celebrity Sigil",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne",
+     "name": "Curiosity Sigil",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree",
+     "name": "Headliner Sigil",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo",
+     "name": "Feature Sigil",
+     "since": "2026-12-16"
+    },
+    {
      "path": "/Lotus/Upgrades/Skins/Sigils/TwoToneSigil",
      "name": "Glyphed Sigil",
      "since": "2026-11-07"
@@ -119,11 +199,16 @@
      "path": "/Lotus/Upgrades/Skins/Sigils/VorDuviriSigil",
      "name": "Prisma Vor Sigil",
      "since": "2026-11-07"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil",
+     "name": "Lunar Renewal Ram Sigil",
+     "since": "2026-12-16"
     }
    ]
   },
   "syandanas": {
-   "total": 303,
+   "total": 310,
    "missing": [
     {
      "path": "/Lotus/Upgrades/Skins/Scarves/BaroCape2RazzaExilisScarf",
@@ -131,9 +216,19 @@
      "since": "2026-11-07"
     },
     {
-     "path": "/Lotus/Upgrades/Skins/Scarves/DraculaCapeSyandana",
-     "name": "Dhampyre Syandana",
-     "since": "2026-11-07"
+     "path": "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxSquareCape",
+     "name": "Cleaving Glaive Square Syandana",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxTwoTailsCape",
+     "name": "Cleaving Glaive Two Tails Syandana",
+     "since": "2026-12-16"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner",
+     "name": "Sump Warbanner Syandana",
+     "since": "2026-12-16"
     },
     {
      "path": "/Lotus/Upgrades/Skins/Scarves/ZephyrQTCCSyandana",
@@ -143,7 +238,7 @@
    ]
   },
   "ephemeras": {
-   "total": 109,
+   "total": 111,
    "missing": [
     {
      "path": "/Lotus/Upgrades/Skins/Effects/BaroEphemeraA",
@@ -154,6 +249,11 @@
      "path": "/Lotus/Upgrades/Skins/Effects/BaroEvilEphemeraB",
      "name": "Eskhatos Infinitas Ephemera",
      "since": "2026-11-07"
+    },
+    {
+     "path": "/Lotus/Upgrades/Skins/Effects/CGlaiveDaxDroneEphemera",
+     "name": "World Seeder Ephemera",
+     "since": "2026-12-16"
     }
    ]
   }
