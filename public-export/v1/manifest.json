@@ -1,10 +1,10 @@
 {
  "format": "tennodock-public-export",
  "v": 1,
- "generatedAt": "2026-12-19T14:31:26Z",
+ "generatedAt": "2026-12-19T18:42:48Z",
  "index": {
   "en": "45ffade166503ef8",
-  "de": "997cb4c7419409b3"
+  "de": "6e54030c961a59ea"
  },
  "parts": {
   "catalog/fusionBundles": {
@@ -204,7 +204,7 @@
    "bytes": 29419
   },
   "names/de/ExportWeapons": {
-   "entry": "ExportWeapons_de.json!00_5Fr3dVMylmfexrhBGiuO-g",
+   "entry": "ExportWeapons_de.json!00_6p6bKF3uJZ1k6bZh43gRJw",
    "format": "names-3/part-1",
    "file": "parts/names/de/ExportWeapons.49127f824eb32a10.json",
    "sha256": "49127f824eb32a10e4800e5c6f6bbaaf3653210a8bd0a6f541dddf1d6b3aaa39",
