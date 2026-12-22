@@ -1,8 +1,8 @@
 {
  "format": "tennodock-sources-missing",
  "v": 1,
- "asOf": "2026-12-16",
- "generatedAt": "2026-12-16T02:36:49Z",
+ "asOf": "2026-12-22",
+ "generatedAt": "2026-12-22T14:34:08Z",
  "categories": {
   "fragments": {
    "total": 181,
@@ -164,31 +164,6 @@
      "path": "/Lotus/Upgrades/Skins/Sigils/SparkSigil",
      "name": "Flickering Sigil",
      "since": "2026-11-07"
-    },
-    {
-     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive",
-     "name": "Blockbuster Sigil",
-     "since": "2026-12-16"
-    },
-    {
-     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour",
-     "name": "Celebrity Sigil",
-     "since": "2026-12-16"
-    },
-    {
-     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne",
-     "name": "Curiosity Sigil",
-     "since": "2026-12-16"
-    },
-    {
-     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree",
-     "name": "Headliner Sigil",
-     "since": "2026-12-16"
-    },
-    {
-     "path": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo",
-     "name": "Feature Sigil",
-     "since": "2026-12-16"
     },
     {
      "path": "/Lotus/Upgrades/Skins/Sigils/TwoToneSigil",
