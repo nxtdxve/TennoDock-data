@@ -31,7 +31,7 @@ function fakeFetch({ en = EN, de = DE } = {}) {
   return { fetchText, urls };
 }
 
-const deps = (files, fetch, extra = {}) => ({ fetchText: fetch.fetchText, files, now: NOW, log: () => undefined, minBosses: 1, minModifiers: 1, ...extra });
+const deps = (files, fetch, extra = {}) => ({ fetchText: fetch.fetchText, files, now: NOW, log: () => undefined, sleep: async () => undefined, minBosses: 1, minModifiers: 1, ...extra });
 
 describe('run', () => {
   it('schreibt Bosse und Modifier aus WFCD, zwei Abrufe', async () => {
@@ -65,7 +65,7 @@ describe('run', () => {
       const logs = [];
       const result = await run(deps(files, fakeFetch({ de }), { log: (text) => logs.push(text) }));
       assert.equal(result.written, false);
-      assert.match(logs[0], /German file not read/);
+      assert.ok(logs.some((text) => /German file not read/.test(text)));
       assert.equal(readNamesFile(files.files.get(FILE))?.modifiers['SORTIE_MODIFIER_LOW_ENERGY']?.de, 'reduzierte Energie');
     }
   });
@@ -97,6 +97,54 @@ describe('run', () => {
     const files = memoryFiles({ [FILE]: JSON.stringify(buildFile({ bosses: { SORTIE_BOSS_OLD: { en: 'Old', faction: 'FC_CORPUS' } }, modifiers: {} }, NOW)) });
     await run(deps(files, fakeFetch()));
     assert.deepEqual(readNamesFile(files.files.get(FILE))?.bosses['SORTIE_BOSS_OLD'], { en: 'Old', faction: 'FC_CORPUS' });
+  });
+});
+
+describe('neuer Versuch, wenn die Quelle gerade nicht antwortet', () => {
+  /** Erst die Antworten aus `first` (eine Zahl ist ein Status, ein Text ein Netzfehler), danach alles wie in `fakeFetch`. */
+  function flakyFetch(first) {
+    const fetch = fakeFetch();
+    const queue = [...first];
+    const urls = [];
+    const fetchText = async (url) => {
+      urls.push(url);
+      const next = queue.shift();
+      if (typeof next === 'string') throw new Error(next);
+      return next === undefined ? fetch.fetchText(url) : { status: next, text: '' };
+    };
+    return { fetchText, urls };
+  }
+
+  it('503, 429 und Netzfehler: nach 10 s und 20 s noch einmal, dann schreibt der Lauf wie sonst', async () => {
+    for (const first of [[503, 503], [429, 500], ['fetch failed', 503]]) {
+      const files = memoryFiles();
+      const fetch = flakyFetch(first);
+      const waits = [];
+      const logs = [];
+      const result = await run(deps(files, fetch, { sleep: async (ms) => void waits.push(ms), log: (text) => logs.push(text) }));
+      assert.equal(result.written, true);
+      assert.deepEqual(waits, [10_000, 20_000]);
+      assert.deepEqual(fetch.urls, [EN_URL, EN_URL, EN_URL, DE_URL]);
+      assert.match(logs[0], /trying again in 10 s/);
+    }
+  });
+
+  it('nach drei Versuchen scheitert der Lauf und schreibt nichts', async () => {
+    for (const [first, message] of [[[503, 503, 503], /HTTP 503 for/], [['fetch failed', 'fetch failed', 'fetch failed'], /fetch failed/]]) {
+      const files = memoryFiles();
+      const fetch = flakyFetch(first);
+      await assert.rejects(run(deps(files, fetch)), message);
+      assert.equal(fetch.urls.length, 3);
+      assert.equal(files.files.size, 0);
+    }
+  });
+
+  it('404 gilt sofort', async () => {
+    const fetch = flakyFetch([404]);
+    const waits = [];
+    await assert.rejects(run(deps(memoryFiles(), fetch, { sleep: async (ms) => void waits.push(ms) })), /HTTP 404 for/);
+    assert.deepEqual(fetch.urls, [EN_URL]);
+    assert.deepEqual(waits, []);
   });
 });
 
