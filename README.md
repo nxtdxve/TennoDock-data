@@ -1037,7 +1037,8 @@ boss, its faction and the modifier of each mission. Without a name it shows a re
 - Names are plain text, at most 80 characters, without control characters.
 - `asOf` is the day of the last change. A run that reads fewer than 15 English bosses or fewer than 20 modifiers fails and
   keeps the file as it was. A German file that cannot be read is logged; the run goes on with English and the German
-  names already in the file. An incompatible change gets a new folder (`sorties/v2/`).
+  names already in the file. If the source is briefly unavailable (429, 5xx or no answer), a run asks up to three times,
+  after 10 s and 20 s, before it fails. An incompatible change gets a new folder (`sorties/v2/`).
 
 ### Other files
 

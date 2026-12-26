@@ -28,6 +28,8 @@ const USER_AGENT = 'TennoDock-data/1 (+https://github.com/nxtdxve/TennoDock-data
 const MIN_BOSSES = 15;
 /** Plausibel ist ein Stand mit mindestens so vielen Modifiern (die Quelle führt rund 30). */
 const MIN_MODIFIERS = 20;
+/** So oft fragt der Lauf eine Adresse höchstens ab, wenn die Quelle gerade nicht antwortet. */
+const ATTEMPTS = 3;
 
 /**
  * @typedef {import('./lib/sortie-names.mjs').BossName} BossName
@@ -37,8 +39,9 @@ const MIN_MODIFIERS = 20;
  * @typedef {{ read(path: string): Promise<string | undefined>, write(path: string, text: string): Promise<void> }} Files
  *   Dateien relativ zum Datenordner (`sorties/`).
  * @typedef {{ format: string, v: number, asOf: string, generatedAt: string, source: string, license: string, bosses: Record<string, BossName>, modifiers: Record<string, ModifierName> }} NamesFile
- * @typedef {{ fetchText: FetchText, files: Files, now: number, log(text: string): void, minBosses?: number, minModifiers?: number }} RunDeps
- *   `minBosses`, `minModifiers`: Untergrenzen der Prüfung (Tests mit kleinen Beispielen).
+ * @typedef {{ fetchText: FetchText, files: Files, now: number, log(text: string): void, sleep?: (ms: number) => Promise<void>, minBosses?: number, minModifiers?: number }} RunDeps
+ *   `sleep`: Pause vor einem neuen Versuch (Tests ohne Wartezeit). `minBosses`, `minModifiers`: Untergrenzen der Prüfung
+ *   (Tests mit kleinen Beispielen).
  * @typedef {{ written: boolean, asOf: string, bosses: number, modifiers: number }} RunResult
  */
 
@@ -52,11 +55,34 @@ function parse(text) {
 }
 
 /**
- * JSON von einer Adresse; wirft bei einem Fehler.
- * @param {FetchText} fetchText @param {string} url @returns {Promise<unknown>}
+ * Antwort von einer Adresse. Kommt keine oder ist die Quelle gerade überlastet (429, 5xx), bis zu dreimal, mit 10 s und 20 s
+ * Pause. Andere Antworten, z. B. 404, gelten sofort: Ein neuer Versuch ändert daran nichts.
+ * @param {RunDeps} deps @param {string} url @returns {Promise<Response>}
  */
-async function fetchJson(fetchText, url) {
-  const response = await fetchText(url);
+async function fetchPatiently(deps, url) {
+  const sleep = deps.sleep ?? ((/** @type {number} */ ms) => new Promise((done) => setTimeout(done, ms)));
+  for (let attempt = 1; ; attempt++) {
+    let reason;
+    try {
+      const response = await deps.fetchText(url);
+      if (attempt === ATTEMPTS || (response.status !== 429 && response.status < 500)) return response;
+      reason = `HTTP ${response.status}`;
+    } catch (error) {
+      if (attempt === ATTEMPTS) throw error;
+      reason = error instanceof Error ? error.message : String(error);
+    }
+    const ms = 10_000 * attempt;
+    deps.log(`${reason} for ${url}; trying again in ${ms / 1000} s`);
+    await sleep(ms);
+  }
+}
+
+/**
+ * JSON von einer Adresse; wirft bei einem Fehler.
+ * @param {RunDeps} deps @param {string} url @returns {Promise<unknown>}
+ */
+async function fetchJson(deps, url) {
+  const response = await fetchPatiently(deps, url);
   if (response.status !== 200) throw new Error(`HTTP ${response.status} for ${url}`);
   const json = parse(response.text);
   if (json === undefined) throw new Error(`Not JSON: ${url}`);
@@ -87,8 +113,8 @@ export function buildFile({ bosses, modifiers }, now) {
 
 /** @param {RunDeps} deps @returns {Promise<RunResult>} */
 export async function run(deps) {
-  const { files, log, fetchText } = deps;
-  const en = readSource(await fetchJson(fetchText, EN_URL));
+  const { files, log } = deps;
+  const en = readSource(await fetchJson(deps, EN_URL));
   const bossCount = Object.keys(en.bosses).length;
   const modifierCount = Object.keys(en.modifiers).length;
   if (bossCount < (deps.minBosses ?? MIN_BOSSES) || modifierCount < (deps.minModifiers ?? MIN_MODIFIERS)) {
@@ -97,7 +123,7 @@ export async function run(deps) {
   // Deutsch ist eine Ergänzung: Ohne die Datei bleibt das bisherige Deutsch, sonst gilt Englisch.
   let de;
   try {
-    de = readSource(await fetchJson(fetchText, DE_URL));
+    de = readSource(await fetchJson(deps, DE_URL));
   } catch (error) {
     log(`German file not read (${error instanceof Error ? error.message : String(error)}); continuing with English only`);
   }
